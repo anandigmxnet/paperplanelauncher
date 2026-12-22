@@ -1,0 +1,21 @@
+{
+  "model": "../../../paper_plane_launcher_v3.sc",
+  "print_files": "../sliced",
+  "not_printed": {"pivot_pin": "bought part, 3 mm steel pin"},
+  "plates": {
+    "black_1_rail": {
+      "preset": "proto_0.20_support",
+      "parts": ["rail"]
+    },
+    "black_2_grip": {
+      "preset": "proto_0.20_support",
+      "parts": ["grip"],
+      "room_for_supports": ["grip"]
+    },
+    "blue_1_sled_trigger_end_cap": {
+      "preset": "proto_0.20_support",
+      "parts": ["sled", "trigger", "end_cap"],
+      "room_for_supports": ["sled", "trigger"]
+    }
+  }
+}

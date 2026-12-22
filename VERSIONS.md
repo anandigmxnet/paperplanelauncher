@@ -7,7 +7,7 @@ A new version starts as a copy of the latest file, with the next number.
 |---|---|---|---|
 | v1 | `paper_plane_launcher.sc` | - | First model from the handover. |
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
-| v3 | `paper_plane_launcher_v3.sc` | `print/v3` (rail only) | Hooked front band holders, sharper nose, colour theme. |
+| v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
 
 ## v3
 
@@ -54,7 +54,22 @@ White is not used yet. It would suit the end cap or the sled if a third colour i
 | `fin_tip_y` | 36 mm | Half span of the fins |
 | `fin_top` | 14 mm | Depth of the fins' top face below the rail top |
 
+### Print files
+
+Sliced for the X2D with 0.2 mm layers, 2 walls and 10 % infill. One file per plate, grouped by colour.
+The plan is `print/v3/print_ready/plates.json`. All three files passed the check of the print-files skill.
+
+| File in `print/v3/sliced` | Colour | Parts | Time | Plastic | Supports |
+|---|---|---|---|---|---|
+| `black_1_rail.gcode.3mf` | black | rail | 2 h 17 min | 73 g | under the guard-foot pocket |
+| `black_2_grip.gcode.3mf` | black | grip | 1 h 31 min | 25 g | tree supports |
+| `blue_1_sled_trigger_end_cap.gcode.3mf` | blue | sled, trigger, end cap | 1 h 02 min | 20 g | tree supports on sled and trigger |
+
+- The rail fills 91 % of the bed, so the grip cannot share its plate. Black needs two plates.
+- The rail is sliced with supports. Without them the ceiling of the guard-foot pocket (6.4 mm wide, 4 mm above the bed) fails the check. v2's rail has the same spot.
+- The slicer cannot print the trigger's rods and catch teeth black. The whole trigger is blue.
+
 ### Still to do
 
-- Slice `print/v3/print_ready/rail.stl`. It is exported and turned, but not sliced.
-- Print it and test how the band holds.
+- Look at the three narrow spots on the rail in the preview before the first print (4.5 to 5.1 mm wide, at 6 and 9 mm height).
+- Print and test how the band holds.
