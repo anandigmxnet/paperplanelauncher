@@ -61,11 +61,13 @@ The plan is `print/v3/print_ready/plates.json`. All three files passed the check
 
 | File in `print/v3/sliced` | Colour | Parts | Time | Plastic | Supports |
 |---|---|---|---|---|---|
-| `black_1_rail.gcode.3mf` | black | rail | 2 h 17 min | 73 g | under the guard-foot pocket |
+| `black_1_rail.gcode.3mf` | black | rail | 2 h 17 min | 73 g | tree supports, also along both sides |
 | `black_2_grip.gcode.3mf` | black | grip | 1 h 31 min | 25 g | tree supports |
 | `blue_1_sled_trigger_end_cap.gcode.3mf` | blue | sled, trigger, end cap | 1 h 02 min | 20 g | tree supports on sled and trigger |
 
 - The rail fills 91 % of the bed, so the grip cannot share its plate. Black needs two plates.
+- `plate_layout.png` in `print/v3/sliced` shows the three plates to scale.
+- The slicer puts supports along both sides of the rail too, not only under the pocket. Check in the preview that none sit in the sled grooves.
 - The rail is sliced with supports. Without them the ceiling of the guard-foot pocket (6.4 mm wide, 4 mm above the bed) fails the check. v2's rail has the same spot.
 - The slicer cannot print the trigger's rods and catch teeth black. The whole trigger is blue.
 
