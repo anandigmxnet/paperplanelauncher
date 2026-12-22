@@ -39,9 +39,9 @@ Only the rail changed. Grip, sled, trigger and end cap are the same as in v2, so
 | rail, grip | black | PLA black |
 | sled, trigger, end cap | blue | PLA blue |
 | pivot pin | steel grey | not printed, 3 mm steel pin |
-| the two rods on the trigger, from the pivot back to the catch teeth | black | shown black in the model only |
+| the two rods on the trigger, from the pivot back, with their catch teeth | black | shown black in the model only |
 
-The rods are one piece with the blue trigger. So they print blue, unless the trigger is printed in two colours or the rods are painted.
+The rods and teeth are one piece with the blue trigger. So they print blue, unless the trigger is printed in two colours or the rods are painted.
 
 White is not used yet. It would suit the end cap or the sled if a third colour is wanted.
 
