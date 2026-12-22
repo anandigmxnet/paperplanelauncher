@@ -1,0 +1,39 @@
+{
+  "model": "../paper_plane_launcher_way3.sc",
+  "print_files": "sliced",
+  "exported_as": {},
+  "not_printed": {
+    "pivot_pin": "bought part, a 3 mm steel pin"
+  },
+  "plates": {
+    "plate_1_rail": {
+      "preset": "proto_0.20",
+      "parts": [
+        "print_ready/rail"
+      ],
+      "room_for_supports": [],
+      "room_for_brim": [],
+      "bridges": {
+        "rail": {
+          "up_to_mm": 11,
+          "why": "pocket for the guard foot, an 11 mm bridge by design (way3_print_plan.md). Not printed yet."
+        }
+      }
+    },
+    "plate_2_parts": {
+      "preset": "proto_0.20_support",
+      "parts": [
+        "print_ready/grip",
+        "print_ready/sled",
+        "print_ready/trigger",
+        "print_ready/end_cap"
+      ],
+      "room_for_supports": [
+        "grip",
+        "sled",
+        "trigger"
+      ],
+      "room_for_brim": []
+    }
+  }
+}

@@ -1,5 +1,6 @@
 #!/bin/bash
-# Slices STL files from print_ready/ on one plate for the X2D.
-# Usage: slice.sh <out-name> <process-preset> <stl>...
+# Makes one print file of the plan. The shared print-files skill does the work:
+# it packs the parts on the bed, slices, checks the result and completes the file.
+# Usage: slice.sh <print file name from print/plates.json>
 HERE=$(dirname "$(readlink -f "$0")")
-docker run --rm -v ~/.local/share/bambustudio/squashfs-root:/bs -v "$HERE/print_ready":/work:ro -v "$HERE/slicer":/out bambu-slicer /out/run.sh "$@"
+exec bash "$HERE/../../.claude/skills/print-files/scripts/slice.sh" "$HERE/plates.json" "$1"
