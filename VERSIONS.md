@@ -8,6 +8,7 @@ A new version starts as a copy of the latest file, with the next number.
 | v1 | `paper_plane_launcher.sc` | - | First model from the handover. |
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
 | v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
+| v4 | `paper_plane_launcher_v4.sc` | `print/v4` | Hand cover is its own part, so black prints on one plate. Screws turn straight into the rail, no nuts. |
 
 ## v3
 
@@ -75,3 +76,75 @@ The plan is `print/v3/print_ready/plates.json`. All three files passed the check
 
 - Look at the three narrow spots on the rail in the preview before the first print (4.5 to 5.1 mm wide, at 6 and 9 mm height).
 - Print and test how the band holds.
+
+## v4
+
+The grip is now two parts: the grip with the trigger guard, and the hand cover.
+The rail has no nut slots any more. Sled, trigger and end cap are the same as in v3.
+
+### Why
+
+In v3 the grip with its wide hand cover did not fit beside the rail, so black needed two plates.
+Split, both parts fit in a free corner beside the diagonal rail. Black is one plate now.
+
+### How the two parts go together
+
+- The order under the rail is: rail, hand cover, grip.
+- The hand cover is a flat plate. Its two wings are joined by a 2 mm web (`cover_web`).
+- The web lies in a 2 mm deep step in the top of the grip, between grip and rail.
+- The two rear grip screws go through the grip strip and the web into the rail. They clamp both parts.
+- The step ends at 74 mm from the rear. The lip there and the two screws keep the cover in place.
+- The wings have 0.2 mm play (`cover_clr`) to the sides of the grip strip.
+- To take the cover off, undo the grip screws.
+
+### What else changed on the grip
+
+- The rear strip of the grip, from 24 to 54 mm, is 2 mm deeper. It keeps its full 4 mm under the web.
+- So the two rear screw heads sit 2 mm lower.
+- **The two rear grip screws are now M3 x 12 countersunk, not M3 x 10.** The guard screw stays M3 x 8.
+- The old screw recesses are filled and cut again from the new underside.
+
+### Screws without nuts
+
+- The five nut slots in the rail are switched off (suppressed, not deleted): `W3_GripNutSlot1..3`, `W3_CapNutSlotL`, `W3_CapNutSlotR`.
+- The five screw holes in the rail are pilot holes of 2.5 mm (`screw_pilot`). An M3 screw cuts its own thread in them.
+- The holes in grip, hand cover and end cap stay 3.4 mm, so the screw passes freely and pulls the parts onto the rail.
+
+| Screw | Count | Where | Thread in the rail |
+|---|---|---|---|
+| M3 x 12 countersunk | 2 | rear of the grip, through the hand cover | 6 mm |
+| M3 x 8 countersunk | 1 | guard foot | 4 mm |
+| M3 x 10 countersunk | 2 | end cap, from the rear | 7 mm |
+
+- No nuts are needed.
+- 2.5 mm is a first value, not tested. Printed holes come out a little smaller. If a screw is too hard to turn, set `screw_pilot` to 2.7 mm; if it turns loose, to 2.4 mm.
+- Turn the screws in slowly and stop when the head sits. A thread in plastic strips if it is overtightened.
+- A plastic thread wears. Swapping a part a few times is fine, dozens of times is not. To go back to nuts, unsuppress the five slots and set the holes back to 3.4 mm.
+- The guard screw has only 4 mm of thread. The hole ends 1 mm under the V groove, so a longer screw does not fit.
+
+### Checks in the model
+
+- No two bodies overlap.
+- The cover touches the rail above and the grip below. It is clamped, not loose.
+- The cover is more than 0.15 mm away from trigger and sled.
+- Not checked in motion: the motion study was not run again. Sled and trigger did not change, and the cover's outline is the outline of the old wings.
+
+### Print files
+
+Sliced for the X2D with 0.2 mm layers, 2 walls and 10 % infill. One plate per file.
+The plan is `print/v4/print_ready/plates.json`. Both files passed the check of the print-files skill.
+
+| File in `print/v4/sliced` | Colour | Parts | Time | Plastic | Supports |
+|---|---|---|---|---|---|
+| `black_1_rail_grip_cover.gcode.3mf` | black | rail, grip, hand cover | 3 h 06 min | 93 g | tree supports on rail and grip |
+| `blue_1_sled_trigger_end_cap.gcode.3mf` | blue | sled, trigger, end cap | 1 h 02 min | 20 g | tree supports on sled and trigger |
+
+- The grip lies on its side now. Its layers run along the handle, which makes it stronger.
+- The hand cover lies flat with its rail side down. It needs no support, so both faces come out clean.
+- In v3 black took 2 h 17 and 1 h 31 on two plates. Now it is 3 h 06 on one.
+- The `.png` files next to the print files show both plates from above.
+
+### Still to do
+
+- Nothing is printed. The fit of the web in its step and the pilot holes are untested.
+- The supports along both sides of the rail are still there, as in v3. Check in the preview that none sit in the sled grooves.
