@@ -296,10 +296,10 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 ### Engraving
 
-- Both V walls carry an alien pattern on the outside: a row of 12 script glyphs from x 48 to 240 and an alien head at the nose.
-- Glyphs and head are 0.6 mm deep, the eyes 1.2 mm.
-- `print/tools/alien_engraving.py` writes the steps for the app. Change the pattern there.
-- A shark mouth was tried first and removed; the user did not like it.
+- Both V walls carry a strip of 12 alien glyphs on the outside. The glyphs are the user's picture, `print/tools/alien_glyphs.jpg`.
+- The strip is 225 mm long and 24 mm tall, from x 50 to 275, and 0.6 mm deep. It reads left to right on both walls.
+- `print/tools/trace_glyphs.py` traces the picture into outlines. `print/tools/alien_engraving.py` turns the outlines into steps for the app.
+- Tried and removed before: a shark mouth, and a self-made glyph row with an alien head.
 
 ### Steel pins
 
@@ -321,7 +321,7 @@ Plan: `print/v6/print_ready/plates.json`. All four files and the model passed th
 
 | File in `print/v6/sliced` | Colour | Parts | Infill | Time | Plastic |
 |---|---|---|---|---|---|
-| `black_1_rail.gcode.3mf` | black | rail | 10 % | 4 h 45 min | 156 g |
+| `black_1_rail.gcode.3mf` | black | rail | 10 % | 4 h 54 min | 158 g |
 | `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 22 min | 49 g |
 | `black_3_sears_links_solid.gcode.3mf` | black | sear_l, sear_r, link_l, link_r | 100 % | 28 min | 8 g |
 | `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap | 100 % | 2 h 47 min | 83 g |
