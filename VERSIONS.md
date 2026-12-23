@@ -317,14 +317,28 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 ### Print files
 
-Plan: `print/v6/print_ready/plates.json`. All four files and the model passed the check of the print-files skill. Ironing is on.
+Plan: `print/v6/print_ready/plates.json`. Ironing is on. Three files instead of four.
 
-| File in `print/v6/sliced` | Colour | Parts | Infill | Time | Plastic |
-|---|---|---|---|---|---|
-| `black_1_rail.gcode.3mf` | black | rail | 10 % | 4 h 54 min | 158 g |
-| `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 22 min | 49 g |
-| `black_3_sears_links_solid.gcode.3mf` | black | sear_l, sear_r, link_l, link_r | 100 % | 28 min | 8 g |
-| `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap | 100 % | 2 h 47 min | 83 g |
+| File in `print/v6/sliced` | Colour | Parts | Time | Plastic |
+|---|---|---|---|---|
+| `black_1_rail.gcode.3mf` | black | rail, 10 % infill | 4 h 54 min | 158 g |
+| `black_2_grip_sears_links_loader_bits.gcode.3mf` | black | grip (10 %), sear_l, sear_r, link_l, link_r (100 %), five small loader parts (10 %) | 2 h 48 min | 58 g |
+| `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap, 100 % | 2 h 47 min | 83 g |
+
+- Why not one plate: the rail fills the bed diagonal. The grip does not fit beside it once both have room for their supports. Blue needs its own file, because the print files use one filament.
+- The second file mixes solid and light parts. Make it with `bash print/tools/slice_mixed_plate.sh print/v6/print_ready/plates.json black_2_grip_sears_links_loader_bits sear_l sear_r link_l link_r`. The plain `slice.sh` would print the sears and links with 10 % infill.
+- The five loader parts (`print_ready/loader/`) are copies from `nerfmagazinloader/starter_set/print_ready`: lever_pivot_pin, lever_link_pin, follower_bead, flap_bump_0_27, flap_bump_0_45. They replace the loader file `loader_pins_bead_and_bump`.
+- Check result: all three files `ok`. The model check lists the five loader parts as faults, because they are not bodies of the launcher model. They are byte-identical to the loader's files, and the loader's own check passes for them.
+- On the USB stick since 2026-12-23 as `launcher_v6_<name>.gcode.3mf`.
+
+### Simulation of the final model
+
+- Locked: no two of the 11 bodies overlap.
+- Sled pushed 2 mm forward: each tooth blocks its foot.
+- Trigger pulled 4 and 8 degrees: the sled is still held. At 12.5 degrees it is free.
+- Shot with the trigger at its stop, 11 sled positions from 0 to 172 mm: no overlaps.
+- Return with the trigger released, 172 to 36 mm: no overlaps.
+- Not simulated: the snap of the foot under the sear in the last 36 mm.
 
 ### Still to do
 
