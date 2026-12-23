@@ -9,7 +9,8 @@ A new version starts as a copy of the latest file, with the next number.
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
 | v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
 | v4 | `paper_plane_launcher_v4.sc` | `print/v4` | New sled release with a sear block, bigger grip, deeper V. |
-| v5 | `paper_plane_launcher_v5.sc` | `print/v5` | Wider rail with an exchangeable V inlay, sled fits every inlay. |
+| v5 | `paper_plane_launcher_v5.sc` | `print/v5` | Wider rail with an exchangeable V inlay, sled fits every inlay. Dropped, see v6. |
+| v6 | `paper_plane_launcher_v6.sc` | `print/v6` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
 
 ## v3
 
@@ -255,3 +256,55 @@ All files have ironing on the top faces (presets `proto_smooth_0.20_support` and
 
 - The sled prints top plate down and solid, so the layers run along the flap arms.
 - The rail uses 99 % of the bed diagonally (248.6 of 256 mm).
+
+### v5 was dropped
+
+- The inlay was dropped on 2026-12-23. The user wants a fixed V.
+- The saved v5 file has a 40 mm inlay and one failed rounding on the pull flaps. Its print files in `print/v5` are from the 50 mm inlay and do not match the file any more. Do not print v5.
+
+## v6
+
+Sliced, not printed yet. v6 is v5 without the inlay.
+
+### V
+
+- The V is one piece with the rail again. No inlay, no channel, no locking pin.
+- It is 50 mm deep and 30 mm wide at the top. That is the angle of v3 (12 mm wide at 20 mm depth).
+- The V cannot go lower, because the two steel pins cross 4 mm under its tip.
+- So its walls stand 24 mm above the rail top (`inlay_up`). The walls are as wide as the rail, 34 mm. They are 2 mm thick at the top edge.
+- The rail with walls is 62 mm tall.
+- `v_depth`, `v_width` and `inlay_up` drive V, walls, sled height and pusher. Keep `inlay_up = v_depth - 26 mm`.
+
+### Sled
+
+- Its top plate bridges over the V walls, 24.4 mm above the rail top.
+- The pusher is V-shaped again and fits the V with 0.5 mm clearance per side.
+- Pull flaps: 20 mm behind the sled, 6 mm thick, 25 mm tall, each on a 6 mm arm with a rib. A finger has 27.5 mm between flap and band holder.
+- The flaps end 15 mm below the rail top. Lower flaps hit the trigger when the sled passes it.
+- Rounded: flap corners 6 mm, top plate edges 2.5 mm, arm ends 3 mm, flap front edges 1.5 mm.
+
+### Unchanged from v5
+
+- Rail 34 mm wide, release mechanism, grip, front band holders like the ones on the sled, steel pins 40.8 mm long.
+
+### Checks done in the model
+
+- 40 mm stage: no two bodies overlap in the locked state and in 18 more states of trigger and sled. With the sled pushed 2 mm forward each tooth blocks its foot.
+- 50 mm stage: the sled overlaps nothing at 0, 60, 130 and 172 mm travel. The mechanism did not change between the stages.
+
+### Print files
+
+Plan: `print/v6/print_ready/plates.json`. All four files and the model passed the check of the print-files skill. Ironing is on.
+
+| File in `print/v6/sliced` | Colour | Parts | Infill | Time | Plastic |
+|---|---|---|---|---|---|
+| `black_1_rail.gcode.3mf` | black | rail | 10 % | 4 h 01 min | 147 g |
+| `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 22 min | 49 g |
+| `black_3_sears_links_solid.gcode.3mf` | black | sear_l, sear_r, link_l, link_r | 100 % | 28 min | 8 g |
+| `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap | 100 % | 2 h 48 min | 84 g |
+
+### Still to do
+
+- Adapt the pin holes when the steel pins are measured. The model assumes 3.0 mm pins, 40.8 mm long, in 3.2 mm holes.
+- Look at the supports in the preview, above all in the sled grooves and in the front band holders.
+- Grip details, flat tooth face and trigger blade edges are still as noted under v4.
