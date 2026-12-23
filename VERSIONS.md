@@ -9,7 +9,7 @@ A new version starts as a copy of the latest file, with the next number.
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
 | v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
 | v4 | `paper_plane_launcher_v4.sc` | `print/v4` | New sled release with a sear block, bigger grip, deeper V. |
-| v5 | `paper_plane_launcher_v5.sc` | not sliced yet | Wider rail with an exchangeable V inlay, sled fits every inlay. |
+| v5 | `paper_plane_launcher_v5.sc` | `print/v5` | Wider rail with an exchangeable V inlay, sled fits every inlay. |
 
 ## v3
 
@@ -169,7 +169,7 @@ The grip sizes are the user's measurement of a Nerf grip (110 x 40 x 25 mm).
 
 ## v5
 
-Not sliced and not printed yet. The v4 print files do not fit v5: every part but the grip handle got wider.
+Sliced, not printed yet. The v4 print files do not fit v5: every part but the grip handle got wider.
 
 ### Why
 
@@ -227,3 +227,31 @@ Not sliced and not printed yet. The v4 print files do not fit v5: every part but
 - Check that the rail still fits the bed diagonally with the 86 mm nose.
 - Slice. Print a short test piece of rail and inlay first to test the sliding fit.
 - The open points of v4 still apply: grip details, flat tooth face, blade edges, pin sizes.
+
+### v5 changes after the first draft
+
+- **V 50 mm deep.** The inlay stands 24 mm above the rail top (`inlay_up`). Its V is 20 mm wide and 50 mm deep.
+  The rail, the grip and the release mechanism did not change for this. The sled bridges over the inlay.
+- **Sled.** Its top plate sits 24.4 mm above the rail. The pusher blade is 50 mm tall.
+- **Front band holders.** They work like the ones on the sled now: a 4 mm peg across, a plate outside,
+  walls on top, bottom and front, and the 0.9 mm entry gap. The band pulls to the rear, so the cage opens to the rear.
+- **Pull flaps.** They sit 20 mm behind the sled (`flap_back`), so a finger has 27.5 mm between flap and band holder.
+  Each flap is 6 mm thick and 30 mm tall. It sits on a 6 mm arm that runs 15 mm along the sled wall, with a rib behind it.
+  The old flaps hung on the top plate and one broke.
+- Rules for every inlay, updated: it may be up to 24 mm taller than the channel.
+
+### v5 print files
+
+Plan: `print/v5/print_ready/plates.json`. All five files and the model passed the check of the print-files skill.
+All files have ironing on the top faces (presets `proto_smooth_0.20_support` and `solid_smooth_0.20_support`).
+
+| File in `print/v5/sliced` | Colour | Parts | Infill | Time | Plastic |
+|---|---|---|---|---|---|
+| `black_1_rail.gcode.3mf` | black | rail | 10 % | 3 h 54 min | 104 g |
+| `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 21 min | 49 g |
+| `black_3_sears_links_solid.gcode.3mf` | black | sear_l, sear_r, link_l, link_r | 100 % | 29 min | 8 g |
+| `blue_1_sled_trigger_end_cap_lock_pin_solid.gcode.3mf` | blue | sled, trigger, end cap, lock pin | 100 % | 2 h 35 min | 69 g |
+| `white_1_inlay.gcode.3mf` | white | inlay | 10 % | 2 h 10 min | 104 g |
+
+- The sled prints top plate down and solid, so the layers run along the flap arms.
+- The rail uses 99 % of the bed diagonally (248.6 of 256 mm).
