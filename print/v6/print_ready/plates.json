@@ -16,6 +16,7 @@
    "preset": "proto_smooth_0.20_support",
    "parts": [
     "grip",
+    "hand_cover",
     "sear_l",
     "sear_r",
     "link_l",
@@ -24,13 +25,18 @@
     "loader/lever_link_pin",
     "loader/follower_bead",
     "loader/flap_bump_0_27",
-    "loader/flap_bump_0_45"
+    "loader/flap_bump_0_45",
+    "loader/driver_journal",
+    "loader/journal_bearing",
+    "loader/tongue_lever",
+    "loader/centre_post_bushing"
    ],
    "room_for_supports": [
     "grip",
     "sear_l",
     "sear_r",
-    "follower_bead"
+    "follower_bead",
+    "tongue_lever"
    ],
    "room_for_brim": [
     "follower_bead"
@@ -54,7 +60,11 @@
    "sear_l",
    "sear_r",
    "link_l",
-   "link_r"
+   "link_r",
+   "driver_journal",
+   "journal_bearing",
+   "tongue_lever",
+   "centre_post_bushing"
   ]
  }
 }

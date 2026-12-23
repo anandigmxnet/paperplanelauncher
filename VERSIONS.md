@@ -287,6 +287,17 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 - Rail 34 mm wide, release mechanism, grip, front band holders like the ones on the sled.
 
+### Hand cover as its own part
+
+- The grip is two parts again: the grip with the trigger guard, and the flat hand cover (`hand_cover`). The split was first made on branch `launcher-v4-split-grip` and was missing here, because v6 grew from the other v4.
+- Order under the rail: rail, hand cover, grip.
+- The two wings are joined by a 2 mm web (`cover_web`). It lies in a 2 mm step in the top of the grip, from x 24 to 74.
+- The two rear grip screws go through the grip flange and the web into the rail and clamp both.
+- The flange behind the handle is 2 mm deeper, so it keeps 4 mm under the web. **The two rear grip screws are M3 x 12 countersunk now.**
+- The wings have 0.2 mm play (`cover_clr`) to the sides of the grip.
+- The grip prints on its side: its layers run along the handle, which is stronger. The hand cover prints flat, rail side down, without supports.
+- Checked: grip and hand cover overlap nothing, also with the trigger pulled.
+
 ### Smooth edges
 
 - V wall tops: outer edge 1.2 mm round, inner edge 0.6 mm round.
@@ -322,13 +333,14 @@ Plan: `print/v6/print_ready/plates.json`. Ironing is on. Three files instead of 
 | File in `print/v6/sliced` | Colour | Parts | Time | Plastic |
 |---|---|---|---|---|
 | `black_1_rail.gcode.3mf` | black | rail, 10 % infill | 4 h 54 min | 158 g |
-| `black_2_grip_sears_links_loader_bits.gcode.3mf` | black | grip (10 %), sear_l, sear_r, link_l, link_r (100 %), five small loader parts (10 %) | 2 h 48 min | 58 g |
+| `black_2_grip_sears_links_loader_bits.gcode.3mf` | black | grip, hand cover (10 %), sear_l, sear_r, link_l, link_r (100 %), nine small loader parts | 2 h 41 min | 64 g |
 | `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap, 100 % | 2 h 47 min | 83 g |
 
 - Why not one plate: the rail fills the bed diagonal. The grip does not fit beside it once both have room for their supports. Blue needs its own file, because the print files use one filament.
 - The second file mixes solid and light parts. Make it with `bash print/tools/slice_mixed_plate.sh print/v6/print_ready/plates.json black_2_grip_sears_links_loader_bits sear_l sear_r link_l link_r`. The plain `slice.sh` would print the sears and links with 10 % infill.
-- The five loader parts (`print_ready/loader/`) are copies from `nerfmagazinloader/starter_set/print_ready`: lever_pivot_pin, lever_link_pin, follower_bead, flap_bump_0_27, flap_bump_0_45. They replace the loader file `loader_pins_bead_and_bump`.
-- Check result: all three files `ok`. The model check lists the five loader parts as faults, because they are not bodies of the launcher model. They are byte-identical to the loader's files, and the loader's own check passes for them.
+- The nine loader parts (`print_ready/loader/`) are copies from `nerfmagazinloader/starter_set/print_ready`: lever_pivot_pin, lever_link_pin, follower_bead, flap_bump_0_27, flap_bump_0_45, and since 17:40 on 2026-12-23, added by the loader session, driver_journal, journal_bearing, tongue_lever, centre_post_bushing (these four solid). Which parts are solid is listed under `solid_parts` in the plan.
+- Added on 2026-12-23, also copies from the loader and printed solid: driver_journal, journal_bearing, tongue_lever, centre_post_bushing. The slice command then also names these four as solid parts. The lever has the follower built in, so `follower_bead` is a spare now.
+- Check result: all three files `ok`. The model check lists the five loader parts as faults, because they are not bodies of the launcher model. They are byte-identical to the loader's files.
 - On the USB stick since 2026-12-23 as `launcher_v6_<name>.gcode.3mf`.
 
 ### Simulation of the final model
