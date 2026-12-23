@@ -8,7 +8,7 @@ A new version starts as a copy of the latest file, with the next number.
 | v1 | `paper_plane_launcher.sc` | - | First model from the handover. |
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
 | v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
-| v4 | `paper_plane_launcher_v4.sc` | not sliced yet | New sled release with a sear block, bigger grip, deeper V. |
+| v4 | `paper_plane_launcher_v4.sc` | `print/v4` | New sled release with a sear block, bigger grip, deeper V. |
 
 ## v3
 
@@ -79,7 +79,7 @@ The plan is `print/v3/print_ready/plates.json`. All three files passed the check
 
 ## v4
 
-Not printed and not sliced yet. Every part except the end cap changed, so no v3 print file fits.
+Sliced, not printed yet. Every part except the end cap changed, so no v3 print file fits.
 
 ### Why
 
@@ -101,9 +101,23 @@ Not printed and not sliced yet. Every part except the end cap changed, so no v3 
 - A small rubber band between the pegs on rail and trigger returns the trigger, as in v3.
 - `sim/v4_release.html` shows the mechanism moving. Open it in a browser.
 
-### Print the mechanism solid
+### Print files
 
-Print `sear_l`, `sear_r`, `link_l`, `link_r` and `trigger` with 100 % infill. The proto presets use 10 %.
+The plan is `print/v4/print_ready/plates.json`. All five files passed the check of the print-files skill.
+The mechanism parts use the new preset `solid_0.20_support`: 100 % infill and 3 walls.
+
+| File in `print/v4/sliced` | Colour | Parts | Infill | Time | Plastic |
+|---|---|---|---|---|---|
+| `black_1_rail.gcode.3mf` | black | rail | 10 % | 2 h 50 min | 92 g |
+| `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 00 min | 46 g |
+| `black_3_sears_links_solid.gcode.3mf` | black | sear_l, sear_r, link_l, link_r | 100 % | 22 min | 8 g |
+| `blue_1_sled_end_cap.gcode.3mf` | blue | sled, end cap | 10 % | 41 min | 15 g |
+| `blue_2_trigger_solid.gcode.3mf` | blue | trigger | 100 % | 33 min | 9 g |
+
+- The links and sears are their own parts now. They print black on the black plate, without multi-colour printing.
+- Sears and links lie flat on their side, so the layers run along the pull of the sled.
+- The trigger lies on its back, so the layers run along the blade.
+- All files have tree supports from the bed.
 
 ### Sizes
 
@@ -149,4 +163,5 @@ The grip sizes are the user's measurement of a Nerf grip (110 x 40 x 25 mm).
 - The honeycomb corner rounding on the grip (`W3_HoneycombRoundCorners`) failed on the new grip and was removed.
 - The tooth has a flat catch face. v3's tooth had a 10 degree centring face.
 - Blade edges are not rounded yet.
-- Export, lay flat and slice the parts. The rail is now 38 mm tall.
+- Adapt the pin holes when the steel pins are measured. The model assumes 3.0 mm pins in 3.2 mm holes.
+- Look at the supports in the slicer preview before the first print.
