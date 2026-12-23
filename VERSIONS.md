@@ -8,6 +8,7 @@ A new version starts as a copy of the latest file, with the next number.
 | v1 | `paper_plane_launcher.sc` | - | First model from the handover. |
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
 | v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
+| v4 | `paper_plane_launcher_v4.sc` | not sliced yet | New sled release with a sear block, bigger grip, deeper V. |
 
 ## v3
 
@@ -75,3 +76,77 @@ The plan is `print/v3/print_ready/plates.json`. All three files passed the check
 
 - Look at the three narrow spots on the rail in the preview before the first print (4.5 to 5.1 mm wide, at 6 and 9 mm height).
 - Print and test how the band holds.
+
+## v4
+
+Not printed and not sliced yet. Every part except the end cap changed, so no v3 print file fits.
+
+### Why
+
+- In v3 the sled pushed on two 50 mm long, 3 x 4 mm arms of the trigger. They bent, and one broke.
+- The grip was too small and the finger had too little room.
+- The V groove was too shallow.
+
+### Sled release
+
+- The sled foot now pushes on a short **sear block**, one on each side of the rail.
+- Each block turns on its own 3 mm steel pin through the rail, 20 mm in front of the catch face.
+- So the push of the sled goes through 20 mm of solid block into the pin and the rail.
+- The trigger turns on its own pin, 65 mm further forward.
+- A flat **link** on each side joins trigger and block. Pressing the trigger pulls the link forward, the block turns and its tooth lifts.
+- The link only pulls. It carries no sled force. Its section is 2.6 x 8 mm.
+- Both link studs sit 11 mm above their pivot. So block and trigger turn by the same angle.
+- The tooth is clear at 12.5 degrees. The trigger stops against the rail underside at 18.5 degrees.
+- When the sled is pulled back, its foot lifts the tooth by the sloped underside and the tooth snaps in behind it.
+- A small rubber band between the pegs on rail and trigger returns the trigger, as in v3.
+- `sim/v4_release.html` shows the mechanism moving. Open it in a browser.
+
+### Print the mechanism solid
+
+Print `sear_l`, `sear_r`, `link_l`, `link_r` and `trigger` with 100 % infill. The proto presets use 10 %.
+
+### Sizes
+
+| What | v3 | v4 |
+|---|---|---|
+| Rail height | 30 mm | 38 mm |
+| V depth | 20 mm | 28 mm |
+| Grip length | 65 mm | 110 mm |
+| Grip depth, front to back | 24 mm | 40 mm |
+| Grip thickness | 16 mm | 25 mm |
+| Finger room in front of the blade | about 19 mm | 28 mm |
+| Blade to grip front | about 4 mm | 20 mm |
+
+The grip sizes are the user's measurement of a Nerf grip (110 x 40 x 25 mm).
+
+### Parts and colours
+
+| Part | Colour | Note |
+|---|---|---|
+| rail, grip | black | |
+| sear_l, sear_r, link_l, link_r | black | new parts |
+| sled, trigger, end cap | blue | |
+| pivot_pin, sear_pin | steel grey | bought 3 mm steel pins, 26.8 mm long |
+
+### Checks done in the model
+
+- No two bodies overlap in 38 states: trigger at 0, 12.5 and 18.5 degrees, sled between 0 and 172 mm.
+- With the trigger at rest and the sled pushed 2 mm forward, each tooth blocks its foot. So the lock holds.
+- The old test step `SledTravel` moved only the sled plate, not the hooks. v4 moves the whole sled (`V4_SledTravel`).
+
+### New and changed parameters
+
+| Name | Value | Meaning |
+|---|---|---|
+| `sear_x` | 50 mm | Position of the sear pin |
+| `stud_up` | 11 mm | Height of the link studs above their pivots |
+| `pivot_x`, `pivot_z` | 115 mm, 32 mm | Trigger pin, was 84 and 24 |
+| `trig_angle` | test | 0 locked, 12.5 clear, 18.5 fully pressed |
+
+### Still to do
+
+- Look at the grip in the app: wings, honeycomb and finger grooves were made for the small grip and only moved.
+- The honeycomb corner rounding on the grip (`W3_HoneycombRoundCorners`) failed on the new grip and was removed.
+- The tooth has a flat catch face. v3's tooth had a 10 degree centring face.
+- Blade edges are not rounded yet.
+- Export, lay flat and slice the parts. The rail is now 38 mm tall.
