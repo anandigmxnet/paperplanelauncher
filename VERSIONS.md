@@ -287,6 +287,20 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 - Rail 34 mm wide, release mechanism, grip, front band holders like the ones on the sled.
 
+### Smooth edges
+
+- V wall tops: outer edge 1.2 mm round, inner edge 0.6 mm round.
+- Catch: the corner where the sear ramp starts has a 1.5 mm round. The sled foot has a 1.2 mm round on the edge that meets the ramp and 0.5 mm on its long inner edges. The flat catch faces are untouched, so the hold is the same.
+- Sled: front edges of the legs 1.5 mm round.
+- Not done: the V mouth at the front. The app cannot build that round next to the wall top rounds.
+
+### Engraving
+
+- Both V walls carry an alien pattern on the outside: a row of 12 script glyphs from x 48 to 240 and an alien head at the nose.
+- Glyphs and head are 0.6 mm deep, the eyes 1.2 mm.
+- `print/tools/alien_engraving.py` writes the steps for the app. Change the pattern there.
+- A shark mouth was tried first and removed; the user did not like it.
+
 ### Steel pins
 
 - Both pivots use 4 mm steel pins (`pin_d`), assumed 40 mm long (`pin_len`). The user has 3 mm and 4 mm pins; 4 mm is about three times stiffer.
@@ -296,6 +310,7 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 ### Checks done in the model
 
+- Rounded catch: no overlaps in 7 states of trigger and sled. With the sled pushed 2 mm forward each tooth still blocks its foot (18.0 mm3 overlap, 18.2 before the rounds).
 - 4 mm pins: no overlaps in 7 states of trigger and sled, and each tooth still blocks its foot.
 - 40 mm stage: no two bodies overlap in the locked state and in 18 more states of trigger and sled. With the sled pushed 2 mm forward each tooth blocks its foot.
 - 50 mm stage: the sled overlaps nothing at 0, 60, 130 and 172 mm travel. The mechanism did not change between the stages.
@@ -306,10 +321,10 @@ Plan: `print/v6/print_ready/plates.json`. All four files and the model passed th
 
 | File in `print/v6/sliced` | Colour | Parts | Infill | Time | Plastic |
 |---|---|---|---|---|---|
-| `black_1_rail.gcode.3mf` | black | rail | 10 % | 4 h 01 min | 147 g |
+| `black_1_rail.gcode.3mf` | black | rail | 10 % | 4 h 45 min | 156 g |
 | `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 22 min | 49 g |
 | `black_3_sears_links_solid.gcode.3mf` | black | sear_l, sear_r, link_l, link_r | 100 % | 28 min | 8 g |
-| `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap | 100 % | 2 h 48 min | 84 g |
+| `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap | 100 % | 2 h 47 min | 83 g |
 
 ### Still to do
 
