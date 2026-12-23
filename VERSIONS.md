@@ -9,6 +9,7 @@ A new version starts as a copy of the latest file, with the next number.
 | v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
 | v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
 | v4 | `paper_plane_launcher_v4.sc` | `print/v4` | New sled release with a sear block, bigger grip, deeper V. |
+| v5 | `paper_plane_launcher_v5.sc` | not sliced yet | Wider rail with an exchangeable V inlay, sled fits every inlay. |
 
 ## v3
 
@@ -165,3 +166,64 @@ The grip sizes are the user's measurement of a Nerf grip (110 x 40 x 25 mm).
 - Blade edges are not rounded yet.
 - Adapt the pin holes when the steel pins are measured. The model assumes 3.0 mm pins in 3.2 mm holes.
 - Look at the supports in the slicer preview before the first print.
+
+## v5
+
+Not sliced and not printed yet. The v4 print files do not fit v5: every part but the grip handle got wider.
+
+### Why
+
+- The V was wrong twice: too shallow in v3, too narrow in v4. Each time the whole body was useless.
+- Now the V is a separate inlay. A new V shape means a new inlay only.
+
+### Rail and inlay
+
+- The rail is 34 mm wide (v4: 20 mm) and has a channel, 24 mm wide and 28 mm deep.
+- The channel is 27 mm wide in its lowest 1.5 mm. This dovetail keeps the inlay from lifting out.
+- The inlay slides in from the open front. No tools, no screws.
+- The end cap stops it at the rear. The locking pin stops it at the front.
+- The locking pin goes through the left rail wall at x = 272 mm, 22 mm below the rail top. Pull it to change the inlay.
+- The inlay is one piece, 299.8 mm long, so the track has no joint.
+- The first inlay has a V 20 mm wide and 26 mm deep (v4: 12 x 28 mm).
+- Clearance of the inlay in the channel: 0.2 mm per side.
+
+### Rules for every inlay
+
+- Outer shape as in `V5_InlaySketch`: 23.6 mm wide, 28 mm tall, 26.6 mm wide at the foot.
+- A centre slot, 3.6 mm wide, down to 26 mm below the top. The sled's blade runs in it.
+- A blind hole of 4.3 mm for the locking pin, on the left side at x = 272 mm, 22 mm below the top.
+
+### Sled
+
+- The V-shaped filler is gone. A blade, 3 mm wide and 25.4 mm deep, pushes the plane.
+- The blade runs in the centre slot. So the same sled fits every inlay.
+- The sled is 90 mm wide now (v4: 76 mm).
+
+### What else moved
+
+- Sears, links, trigger ears, sled hooks, band cages, front blocks and wings sit 7 mm further out on each side.
+- The steel pins are 40.8 mm long now (v4: 26.8 mm).
+- The end cap screws moved down into the rail floor, 33 mm below the top. They sat where the channel is now.
+- The nose fins reach 43 mm from the centre (`fin_tip_y`), so the nose is 86 mm wide.
+- The lead-in chamfer at the sled's rear (`W3_SledRearLeadIn`) sat on the old filler and was removed.
+
+### Parts and colours
+
+| Part | Colour |
+|---|---|
+| rail, grip, sears, links | black |
+| sled, trigger, end cap, lock_pin | blue |
+| inlay | white |
+| pivot_pin, sear_pin | bought 3 mm steel pins, 40.8 mm long |
+
+### Checks done in the model
+
+- No two bodies overlap in the locked state and in 14 more states of trigger and sled, up to 172 mm travel.
+- With the trigger at rest and the sled pushed 2 mm forward, each tooth blocks its foot.
+
+### Still to do
+
+- The locking pin holds by friction only: 4.0 mm pin in a 4.1 mm hole. Test the fit on a print.
+- Check that the rail still fits the bed diagonally with the 86 mm nose.
+- Slice. Print a short test piece of rail and inlay first to test the sliding fit.
+- The open points of v4 still apply: grip details, flat tooth face, blade edges, pin sizes.
