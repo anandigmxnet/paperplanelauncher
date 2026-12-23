@@ -285,10 +285,18 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 ### Unchanged from v5
 
-- Rail 34 mm wide, release mechanism, grip, front band holders like the ones on the sled, steel pins 40.8 mm long.
+- Rail 34 mm wide, release mechanism, grip, front band holders like the ones on the sled.
+
+### Steel pins
+
+- Both pivots use 4 mm steel pins (`pin_d`), assumed 40 mm long (`pin_len`). The user has 3 mm and 4 mm pins; 4 mm is about three times stiffer.
+- The rail holes are exactly 4.0 mm, so the pins are pressed in. Nothing else holds a pin sideways, and its end sits 0.6 mm beside the path of the sled hook.
+- The bores in the sears and the trigger are 4.3 mm, so they turn freely.
+- A pin longer than 40.8 mm blocks the sled.
 
 ### Checks done in the model
 
+- 4 mm pins: no overlaps in 7 states of trigger and sled, and each tooth still blocks its foot.
 - 40 mm stage: no two bodies overlap in the locked state and in 18 more states of trigger and sled. With the sled pushed 2 mm forward each tooth blocks its foot.
 - 50 mm stage: the sled overlaps nothing at 0, 60, 130 and 172 mm travel. The mechanism did not change between the stages.
 
@@ -305,6 +313,6 @@ Plan: `print/v6/print_ready/plates.json`. All four files and the model passed th
 
 ### Still to do
 
-- Adapt the pin holes when the steel pins are measured. The model assumes 3.0 mm pins, 40.8 mm long, in 3.2 mm holes.
+- Measure the length of the 4 mm pins and set `pin_len`. The model assumes 40 mm.
 - Look at the supports in the preview, above all in the sled grooves and in the front band holders.
 - Grip details, flat tooth face and trigger blade edges are still as noted under v4.
