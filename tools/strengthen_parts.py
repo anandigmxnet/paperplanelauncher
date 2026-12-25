@@ -1,4 +1,4 @@
-"""Writes per-part strength and solid zones into a placed Bambu project.
+"""Writes per-part strength, solid zones and parts without support into a placed Bambu project.
 
 A solid zone is a modifier: a box that prints nothing itself, but makes the plastic inside it solid.
 The zones are given in model coordinates, so they stay valid however a part is laid on the bed.
@@ -23,6 +23,8 @@ STRENGTHS = {
 # Only the infill: with another wall count than the part, the slicer closes the walls at the zone's edge
 # and cuts the part in two there.
 SOLID_ZONE = {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag"}
+# For parts with a deep narrow channel: support inside it could never be taken out again.
+NO_SUPPORT = {"enable_support": "0"}
 BOX_FACES = [(0, 2, 1), (0, 3, 2), (4, 5, 6), (4, 6, 7), (0, 1, 5), (0, 5, 4),
              (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7)]
 
@@ -91,9 +93,9 @@ class Project:
         match = re.search(rf'<object id="(\d+)">\s*<metadata key="name" value="{re.escape(part)}\.stl"/>', self.files[SETTINGS_FILE].decode())
         return match[1] if match else sys.exit(f"{part} is not in the project file")
 
-    def set_strength(self, part, strength):
+    def set_settings(self, part, settings):
         opening = rf'<object id="{self.object_id(part)}">\s*<metadata key="name" value="[^"]+"/>'
-        self.edit(SETTINGS_FILE, opening, metadata(STRENGTHS[strength]))
+        self.edit(SETTINGS_FILE, opening, metadata(settings))
 
     def add_zone(self, part, corners):
         zone_id, object_id = self.next_zone_id, self.object_id(part)
@@ -116,8 +118,11 @@ def main(plan_path, plate, placed_dir, project_path, out_path):
     model_dir = Path(plan_path).parent / plan["model_stl"]
     project = Project(project_path)
     for part, strength in plan["part_strength"].get(plate, {}).items():
-        project.set_strength(part, strength)
+        project.set_settings(part, STRENGTHS[strength])
         print(f"  {strength}: {part}")
+    for part in plan["plates"][plate].get("without_support", []):
+        project.set_settings(part, NO_SUPPORT)
+        print(f"  without support: {part}")
     for part, zones in plan["solid_zones"].items():
         placed_stl = Path(placed_dir) / f"{part}.stl"
         if not placed_stl.exists():

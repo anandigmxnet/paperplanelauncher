@@ -1,6 +1,8 @@
 # Handover: paper plane launcher
 
-State: 2026-12-25. Current version: **v7**. It is designed, simulated and sliced. Nothing of v7 is printed yet.
+State: 2026-12-25. Current version: **v8**. It is designed, simulated and sliced.
+From v7 only the fit test is printed. It was too loose, so v8 makes the inlay the outer frame.
+This document describes v7. What v8 changes is in `VERSIONS.md` under v8. The CAD file, the rail and the blue plate come from `v8`.
 
 ## What it is
 
@@ -12,7 +14,7 @@ State: 2026-12-25. Current version: **v7**. It is designed, simulated and sliced
 
 | Folder | Content |
 |---|---|
-| `v1` to `v7` | One folder per version. Old versions are never changed. |
+| `v1` to `v8` | One folder per version. Old versions are never changed. |
 | `vN/cad` | The complete CAD file of the version. `.sc` is for SolidCraft, `.step` (v7) for any other CAD program. |
 | `vN/pictures` | Pictures of the version |
 | `vN/sim` | Simulations and their results. Start with `results.md`. |
@@ -129,7 +131,7 @@ Coordinates: X runs along the rail (0 rear, 300 front), Y across, Z up. The top 
 
 ## Open points
 
-- **Nothing of v7 is printed.** All fits are untested, above all the inlay and the pressed-in pins.
+- **Only the v7 fit test is printed.** All fits are untested, above all the inlay and the pressed-in pins.
 - **Strength is not calculated.** The simulation only looks at shapes. Shoot with one rubber band before you use two.
 - The wall in the foot of the trigger guard is only 1.3 mm thick. Look there first for cracks.
 - The supports were never looked at in Bambu Studio. Check that none sit in the sled grooves.

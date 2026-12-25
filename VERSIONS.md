@@ -2,7 +2,7 @@
 
 Each version is its own design file. An old file is never changed again.
 A new version starts as a copy of the latest file, with the next number.
-Each version has its own folder: `v1` to `v7`, with `cad`, `pictures`, `sim` and `print`.
+Each version has its own folder: `v1` to `v8`, with `cad`, `pictures`, `sim` and `print`.
 Start with `HANDOVER.md` for the current state.
 
 | Version | Design file | Print files | What changed |
@@ -13,7 +13,8 @@ Start with `HANDOVER.md` for the current state.
 | v4 | `v4/cad/paper_plane_launcher_v4.sc` | `v4/print` | New sled release with a sear block, bigger grip, deeper V. |
 | v5 | `v5/cad/paper_plane_launcher_v5.sc` | `v5/print` | Wider rail with an exchangeable V inlay, sled fits every inlay. Dropped, see v6. |
 | v6 | `v6/cad/paper_plane_launcher_v6.sc` | `v6/print` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
-| v7 | `v7/cad/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. **Current version.** |
+| v7 | `v7/cad/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. |
+| v8 | `v8/cad/paper_plane_launcher_v8.sc` | `v8/print` | The inlay is the outer frame, narrower channel. **Current version.** |
 
 ## v3
 
@@ -452,3 +453,33 @@ File: `v7/cad/paper_plane_launcher_v7.sc`. v6 stays untouched in `v6/cad/paper_p
 - Checked: full collision run with the same result as before, and the new test `v7/sim/check_side_hold.py`.
 - Only the print file `black_2_grip_release_loader` changed: 2 h 54, 66 g.
 - v4, v5 and v6 have the same release and no lips. Do not shoot with them.
+
+## v8 — the inlay is the outer frame
+
+File: `v8/cad/paper_plane_launcher_v8.sc`. v7 stays untouched.
+
+Why: the v7 fit test was too loose. The thin 3 mm rail walls stood away from the inlay, and the inlay leaned.
+
+- Rail: the walls above z 0 are gone. The rail is 24 mm lower and has 6 mm shoulders.
+- Inlay: 34 mm wide above the rail. It rests on the shoulders and is the outer frame.
+- Gap between the lower inlay and the rail: 0.15 mm per side instead of 0.25 (`inlay_clr`). The fit test decides the final value.
+- Channel: 5 mm at the bottom and 10 mm at the top, instead of 8 and 14. Still 50 mm deep.
+- The pusher of the sled is 4 mm wide instead of 5.
+- The alien pattern is on the outside of the inlay, at 90 % size.
+- The hold tongues of the inlay have a 45 deg slope, and the inlay prints upside down without support. Support in the 5 mm channel could not be taken out.
+- Grip, hand cover, release, trigger, end cap and front plate are the same as in v7.
+
+Print files (`v8/print/sliced`): rail 4 h 31, 138 g. Blue plate 6 h 13, 205 g. The grip file is the v7 file, unchanged.
+
+Fit test (`v8/print/fit_test`, 1 h 30, 41 g): one rail piece and three inlay pieces.
+
+| Dots | Gap per side |
+|---|---|
+| 1 | 0.10 mm |
+| 2 | 0.15 mm |
+| 3 | 0.20 mm |
+
+The blue plate is sliced with 0.15 mm. If another piece fits better, change `inlay_clr`, export the inlay and slice the blue plate again.
+
+Checked: full collision run, snap-in, sideways hold, all print files `ok`.
+Bending stiffness up and down, from the cross-section: the rail alone has a third of v7. Rail and inlay together have about 80 %.

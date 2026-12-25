@@ -1,0 +1,11 @@
+{
+ "model": "../../../cad/paper_plane_launcher_v8.sc",
+ "model_stl": "../stl",
+ "print_files": "../sliced",
+ "not_printed": {},
+ "plates": {
+  "fit_test_three_gaps": {"preset": "proto_smooth_0.20_support", "parts": ["gap_test_rail", "gap_test_inlay_1", "gap_test_inlay_2", "gap_test_inlay_3"], "without_support": ["gap_test_inlay_1", "gap_test_inlay_2", "gap_test_inlay_3"], "room_for_supports": []}
+ },
+ "part_strength": {},
+ "solid_zones": {}
+}
