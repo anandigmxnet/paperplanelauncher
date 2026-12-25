@@ -1,0 +1,63 @@
+{
+ "current_files": {
+  "launcher_v8_0_fit_test_three_gaps_black.gcode.3mf": {
+   "saved_as": "v8/print/fit_test/sliced/fit_test_three_gaps.gcode.3mf",
+   "status": "PRINT FIRST",
+   "note": "1 h 30. Which inlay piece fits best: 1, 2 or 3 dots?"
+  },
+  "launcher_v8_1_black_rail.gcode.3mf": {
+   "saved_as": "v8/print/sliced/black_1_rail.gcode.3mf",
+   "status": "to print",
+   "note": "4 h 31. Any time."
+  },
+  "launcher_v8_2_black_grip_release_loader.gcode.3mf": {
+   "saved_as": "v8/print/sliced/black_2_grip_release_loader.gcode.3mf",
+   "status": "printing since 2026-12-25",
+   "note": "2 h 54. Print again only if that print fails."
+  },
+  "launcher_v8_3_blue_AFTER_FIT_TEST.gcode.3mf": {
+   "saved_as": "v8/print/sliced/blue_1_inlay_sled_trigger_plates.gcode.3mf",
+   "status": "WAIT",
+   "note": "6 h 13. Only after the fit test."
+  },
+  "launcher_v8_4_loader_pusher_loose.gcode.3mf": {
+   "saved_as": "v7/print/loader_pusher/sliced/loader_pusher_loose.gcode.3mf",
+   "status": "to print",
+   "note": "23 min. Same as launcher_v7_4, print it once."
+  }
+ },
+ "sticks": {
+  "A": {
+   "serial": "4129-B726",
+   "last_seen": "2026-12-25",
+   "main_folder": [
+    "launcher_v8_0_fit_test_three_gaps_black.gcode.3mf",
+    "launcher_v8_1_black_rail.gcode.3mf",
+    "launcher_v8_2_black_grip_release_loader.gcode.3mf",
+    "launcher_v8_3_blue_AFTER_FIT_TEST.gcode.3mf",
+    "launcher_v8_4_loader_pusher_loose.gcode.3mf"
+   ],
+   "old_folder": [
+    "launcher_v4_black_1_rail_grip_cover.gcode.3mf",
+    "launcher_v4_blue_1_sled_trigger_end_cap.gcode.3mf",
+    "launcher_v6_black_1_rail.gcode.3mf",
+    "launcher_v6_black_2_grip_sears_links_loader_bits.gcode.3mf",
+    "launcher_v6_blue_1_sled_trigger_end_cap_solid.gcode.3mf",
+    "loader_flaps_and_new_funnel.gcode.3mf",
+    "loader_rest_after_first_plates.gcode.3mf"
+   ]
+  },
+  "B": {
+   "serial": null,
+   "last_seen": "2026-12-25, before it had a name",
+   "main_folder": [
+    "launcher_v7_0_fit_test_black.gcode.3mf",
+    "launcher_v7_1_black_rail.gcode.3mf",
+    "launcher_v7_2_black_grip_release_loader.gcode.3mf",
+    "launcher_v7_3_blue_inlay_sled_trigger_plates.gcode.3mf",
+    "launcher_v7_4_loader_pusher_loose.gcode.3mf"
+   ],
+   "old_folder": []
+  }
+ }
+}

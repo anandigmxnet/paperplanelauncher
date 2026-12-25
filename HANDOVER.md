@@ -15,6 +15,7 @@ This document describes v7. What v8 changes is in `VERSIONS.md` under v8. The CA
 | Folder | Content |
 |---|---|
 | `v1` to `v8` | One folder per version. Old versions are never changed. |
+| `sticks` | The two USB sticks A and B: what is on them (`STICKS.md`) and the script that updates them. |
 | `vN/cad` | The complete CAD file of the version. `.sc` is for SolidCraft, `.step` (v7) for any other CAD program. |
 | `vN/pictures` | Pictures of the version |
 | `vN/sim` | Simulations and their results. Start with `results.md`. |
