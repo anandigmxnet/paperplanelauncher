@@ -399,7 +399,7 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - The catch of the sled (leg, foot and bridge on each side) is 18 mm long, was 6 mm (`catch_back` 12 mm, features `V7_Catch...`). The catch face at the front did not move.
 - Lock proof: with the trigger at rest and the sled pushed 2 mm, each sear holds the foot with 18.0 mm3 overlap, as in v6.
 - Sweep with the trigger pulled (18.5 deg): sled at 6, 14, 26, 36, 45, 60, 75, 90, 100, 105, 110, 115, 120, 130, 140, 150, 160, 172 mm, 0 overlaps each. All 14 bodies at rest: 0 overlaps.
-- Not simulated: the foot pushing the sears down on the way back.
+- The way back is simulated below, under "Full simulation of the final model".
 
 ### Rubber mounts and release, stronger
 
@@ -421,3 +421,14 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - `solid_zones` in the plan: boxes in model coordinates that print solid. Sled: catch and rubber mounts. Rail: front rubber mounts, both steel pins, grip and guard screws, thread inserts.
 - A zone changes only the infill. With another wall count the slicer closes the walls at the edge of the zone and cuts the part in two there.
 - The loader parts are the content of the loader's print file `pins_bump_and_fixes`. `follower_bead` is gone, it is one piece with `tongue_lever` now.
+
+### Full simulation of the final model
+
+- The longer catch had buried the rounded edge that lifts the sears. It is back at the new rear end of the foot (`V7_FootLeadInRound`, 1.2 mm).
+- At rest: all 14 bodies, 0 overlaps.
+- Lock: trigger 0 deg, sled pushed 2 mm: 18.0 mm3 per side. Trigger 4 deg and 8 deg, sled pushed 6 mm: still blocked (34.6 and 14.2 mm3 per side).
+- At 4 and 8 deg with the sled at rest the sear tooth brushes the foot by at most 0.09 mm (0.01 mm3) while it swings.
+- Release at 12.5 deg: free. Shot at 18.5 deg, 20 sled positions from 0 to 172 mm: 0 overlaps.
+- Way back with the trigger at rest, 9 positions from 172 to 45 mm: 0 overlaps.
+- Snap-in (`print/tools/simulate_snap_in.py`): the foot meets the sears at 28 mm, lifts them to 12 deg at 16 mm, and they fall back to 0 when the sled is home. The stop is at 18.5 deg.
+- Not covered: forces, bending, friction, rubber bands.
