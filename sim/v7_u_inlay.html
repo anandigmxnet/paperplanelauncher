@@ -1,0 +1,196 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Launcher v7 proposal: U channel as a slide-in inlay</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; background: #f4f4f4; color: #222; max-width: 1140px; }
+  canvas { background: #fff; border: 1px solid #ccc; display: block; }
+  .row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  label { display: block; margin: 8px 0 2px; }
+  input[type=range] { width: 260px; }
+  button { font-size: 15px; padding: 6px 14px; margin: 8px 8px 8px 0; }
+  .note { color: #555; font-size: 14px; }
+  b.val { display: inline-block; min-width: 54px; }
+</style>
+
+<h1>Launcher v7 proposal: U channel as a slide-in inlay</h1>
+<p class="note">Nothing is built yet. Move the sliders until the channel fits your planes, then tell me the numbers.</p>
+
+<h2>1. Cross-section, seen from the front</h2>
+<div class="row">
+  <canvas id="section" width="760" height="420"></canvas>
+  <div>
+    <label>Channel width at the bottom: <b class="val" id="bottomText"></b></label>
+    <input type="range" id="bottom" min="6" max="16" step="0.5" value="8">
+    <label>Channel width at the top: <b class="val" id="topText"></b></label>
+    <input type="range" id="top" min="6" max="21" step="0.5" value="14">
+    <label>Channel depth: <b class="val" id="depthText"></b></label>
+    <input type="range" id="depth" min="30" max="50" step="1" value="50">
+    <label>Thickness of the plane's folded body: <b class="val" id="keelText"></b></label>
+    <input type="range" id="keel" min="1" max="8" step="0.5" value="4">
+    <p class="note" id="verdict"></p>
+    <p class="note">Grey = rail (stays). Orange = inlay (exchangeable).<br>Blue = sled pusher, 5 mm wide, fits every inlay.<br>Green = paper plane.</p>
+  </div>
+</div>
+
+<h2>2. Changing the inlay and shooting, seen from the side</h2>
+<canvas id="side" width="1100" height="300"></canvas>
+<button id="play">Play again</button>
+<span class="note" id="caption"></span>
+
+<script>
+const RAIL = { halfWidth: 17, bottom: -38, top: 24, length: 300 };
+const POCKET = { halfWidth: 13, bottom: -28 };
+const TONGUE = { depth: 1.5, low: -10, high: -6 };
+const OLD_V = { topWidth: 30, depth: 50 };
+const PUSHER_WIDTH = 5;
+const COLORS = { rail: "#9aa0a6", inlay: "#e8923c", sled: "#2f6fb5", plane: "#2e9e4f", plate: "#2f6fb5", screw: "#444" };
+
+const slider = id => parseFloat(document.getElementById(id).value);
+const channel = () => ({ bottom: slider("bottom"), top: Math.max(slider("top"), slider("bottom")), depth: slider("depth"), keel: slider("keel") });
+
+function fillPolygon(ctx, points, color, toPixel) {
+  ctx.beginPath();
+  points.forEach(([a, b], i) => { const [x, y] = toPixel(a, b); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function label(ctx, text, x, y, color = "#222", align = "center") {
+  ctx.fillStyle = color; ctx.font = "14px sans-serif"; ctx.textAlign = align; ctx.fillText(text, x, y);
+}
+
+/* ---------- cross-section ---------- */
+
+const SECTION_SCALE = 5;
+const sectionPixel = centerX => (y, z) => [centerX + y * SECTION_SCALE, 190 - z * SECTION_SCALE];
+
+function railOutline(halfWidth) {
+  return [[-halfWidth, RAIL.bottom], [halfWidth, RAIL.bottom], [halfWidth, RAIL.top], [-halfWidth, RAIL.top]];
+}
+
+/** Width of a tapered channel at a height above its floor. */
+function widthAt(height, bottomWidth, topWidth, depth) {
+  return bottomWidth + (topWidth - bottomWidth) * height / depth;
+}
+
+/** The plane's body drops until the channel is as narrow as the body. */
+function restHeight(keel, bottomWidth, topWidth, depth) {
+  if (keel <= bottomWidth) return 0;
+  return (keel - bottomWidth) * depth / (topWidth - bottomWidth);
+}
+
+function drawPlane(ctx, toPixel, floorZ, height, keel) {
+  const z = floorZ + height;
+  fillPolygon(ctx, [[-keel / 2, z], [keel / 2, z], [keel / 2, RAIL.top + 2], [-keel / 2, RAIL.top + 2]], COLORS.plane, toPixel);
+  fillPolygon(ctx, [[-34, RAIL.top + 6], [-keel / 2, RAIL.top + 1], [keel / 2, RAIL.top + 1], [34, RAIL.top + 6], [34, RAIL.top + 7], [0, RAIL.top + 2.4], [-34, RAIL.top + 7]], COLORS.plane, toPixel);
+}
+
+function drawOldV(ctx, keel) {
+  const toPixel = sectionPixel(190);
+  const apexZ = RAIL.top - OLD_V.depth;
+  fillPolygon(ctx, railOutline(RAIL.halfWidth), COLORS.rail, toPixel);
+  fillPolygon(ctx, [[-OLD_V.topWidth / 2, RAIL.top], [OLD_V.topWidth / 2, RAIL.top], [0, apexZ]], "#fff", toPixel);
+  const height = restHeight(keel, 0, OLD_V.topWidth, OLD_V.depth);
+  drawPlane(ctx, toPixel, apexZ, height, keel);
+  label(ctx, "v6 now: V, 30 mm wide, pointed", 190, 400);
+  label(ctx, "wedged " + height.toFixed(1) + " mm above the point", 190, 30, "#c0392b");
+}
+
+function drawNewU(ctx, c) {
+  const toPixel = sectionPixel(560);
+  const floorZ = RAIL.top - c.depth;
+  const inlayHalf = POCKET.halfWidth - 0.2;
+  fillPolygon(ctx, railOutline(RAIL.halfWidth), COLORS.rail, toPixel);
+  fillPolygon(ctx, [[-inlayHalf, POCKET.bottom], [inlayHalf, POCKET.bottom], [inlayHalf, RAIL.top], [-inlayHalf, RAIL.top]], COLORS.inlay, toPixel);
+  for (const side of [-1, 1]) {
+    const edge = side * inlayHalf, tip = side * (inlayHalf + TONGUE.depth);
+    fillPolygon(ctx, [[edge, TONGUE.low], [tip, TONGUE.low], [tip, TONGUE.high], [edge, TONGUE.high]], COLORS.inlay, toPixel);
+  }
+  fillPolygon(ctx, [[-c.top / 2, RAIL.top], [c.top / 2, RAIL.top], [c.bottom / 2, floorZ], [-c.bottom / 2, floorZ]], "#fff", toPixel);
+  const height = restHeight(c.keel, c.bottom, c.top, c.depth);
+  drawPlane(ctx, toPixel, floorZ, height, c.keel);
+  ctx.globalAlpha = 0.45;
+  fillPolygon(ctx, [[-PUSHER_WIDTH / 2, floorZ + 0.5], [PUSHER_WIDTH / 2, floorZ + 0.5], [PUSHER_WIDTH / 2, RAIL.top + 4], [-PUSHER_WIDTH / 2, RAIL.top + 4]], COLORS.sled, toPixel);
+  ctx.globalAlpha = 1;
+  label(ctx, "v7 proposal: U inlay, flat floor", 560, 400);
+  label(ctx, "tongue holds the inlay down", 560 + 130, 190 + 8 * SECTION_SCALE, "#a65b12");
+  return height;
+}
+
+function describe(c, height) {
+  const flare = Math.atan((c.top - c.bottom) / 2 / c.depth) * 180 / Math.PI;
+  const play = c.bottom - c.keel;
+  const fit = height > 0
+    ? "The body is wider than the floor. It wedges " + height.toFixed(1) + " mm above the floor."
+    : "The body lies on the flat floor with " + play.toFixed(1) + " mm play.";
+  return fit + " Each wall leans out by " + flare.toFixed(1) + "°.";
+}
+
+function drawSection() {
+  const ctx = document.getElementById("section").getContext("2d");
+  const c = channel();
+  ctx.clearRect(0, 0, 760, 420);
+  drawOldV(ctx, c.keel);
+  const height = drawNewU(ctx, c);
+  for (const id of ["bottom", "top", "depth", "keel"]) document.getElementById(id + "Text").textContent = c[id] + " mm";
+  document.getElementById("verdict").textContent = describe(c, height);
+}
+
+/* ---------- side view ---------- */
+
+const SIDE_SCALE = 2.2;
+const sidePixel = (x, z) => [70 + x * SIDE_SCALE, 130 - z * SIDE_SCALE];
+const STEPS = [
+  { seconds: 3.0, text: "1. Front plate is off. The inlay slides in from the front, guided by its two tongues." },
+  { seconds: 1.5, text: "2. The front plate goes back on. Two M3 screws into brass thread inserts hold it." },
+  { seconds: 1.5, text: "3. The sled is pulled back and locks. Its pusher runs inside the U." },
+  { seconds: 1.0, text: "4. Shot: the pusher drives the plane out through the window in the front plate." },
+  { seconds: 1.5, text: "Done. Another channel width needs only another inlay." },
+];
+let startTime = performance.now();
+
+function stepAt(seconds) {
+  let rest = seconds;
+  for (let i = 0; i < STEPS.length; i++) {
+    if (rest < STEPS[i].seconds) return { index: i, progress: rest / STEPS[i].seconds };
+    rest -= STEPS[i].seconds;
+  }
+  return { index: STEPS.length - 1, progress: 1 };
+}
+
+function box(ctx, x0, x1, z0, z1, color) {
+  fillPolygon(ctx, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], color, sidePixel);
+}
+
+function drawSide() {
+  const ctx = document.getElementById("side").getContext("2d");
+  const { index, progress } = stepAt((performance.now() - startTime) / 1000);
+  const c = channel();
+  const inlayOut = index === 0 ? 170 * (1 - progress) : 0;
+  const plateOut = index === 0 ? 150 : index === 1 ? 150 * (1 - progress) : 0;
+  const sledX = index < 2 ? 172 : index === 2 ? 172 * (1 - progress) : index === 3 ? 172 * progress : 172;
+  const planeX = index < 3 ? null : index === 3 ? 40 + 172 * progress + 500 * progress * progress : null;
+
+  ctx.clearRect(0, 0, 1100, 300);
+  box(ctx, 0, RAIL.length, RAIL.bottom, RAIL.top, COLORS.rail);
+  box(ctx, inlayOut, RAIL.length + inlayOut, POCKET.bottom, RAIL.top, COLORS.inlay);
+  box(ctx, inlayOut, RAIL.length + inlayOut, TONGUE.low, TONGUE.high, "#c9741f");
+  box(ctx, 0, Math.max(0, Math.min(RAIL.length, inlayOut)), POCKET.bottom, RAIL.top, "#c7ccd1");
+  box(ctx, RAIL.length + plateOut, RAIL.length + plateOut + 4, RAIL.bottom, RAIL.top, COLORS.plate);
+  box(ctx, RAIL.length + plateOut - 8, RAIL.length + plateOut + 6, -34.5, -31.5, COLORS.screw);
+  box(ctx, sledX - 22, sledX + 30, RAIL.top, RAIL.top + 4.4, COLORS.sled);
+  box(ctx, sledX + 24, sledX + 30, RAIL.top - c.depth + 0.5, RAIL.top, COLORS.sled);
+  if (planeX !== null) fillPolygon(ctx, [[planeX, 2], [planeX + 150, 14], [planeX, 30]], COLORS.plane, sidePixel);
+  if (index === 2) fillPolygon(ctx, [[sledX + 32, 2], [sledX + 182, 14], [sledX + 32, 30]], COLORS.plane, sidePixel);
+  label(ctx, "rear", 70, 280, "#555", "left");
+  label(ctx, "front", 70 + RAIL.length * SIDE_SCALE, 280, "#555");
+  document.getElementById("caption").textContent = STEPS[index].text;
+  requestAnimationFrame(drawSide);
+}
+
+document.querySelectorAll("input").forEach(input => input.addEventListener("input", drawSection));
+document.getElementById("play").addEventListener("click", () => { startTime = performance.now(); });
+drawSection();
+drawSide();
+</script>
