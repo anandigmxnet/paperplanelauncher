@@ -1,0 +1,11 @@
+{
+ "model": "../../../../../../../../nerfmagazinloader/disc_loader_testfit.sc",
+ "model_stl": "../stl",
+ "print_files": "../sliced",
+ "not_printed": {},
+ "plates": {
+  "loader_pusher_loose": {"preset": "proto_0.20_support", "parts": ["pusher_head_loose", "tongue_carrier_loose"], "room_for_supports": ["pusher_head_loose", "tongue_carrier_loose"]}
+ },
+ "part_strength": {"loader_pusher_loose": {"tongue_carrier_loose": "solid"}},
+ "solid_zones": {}
+}

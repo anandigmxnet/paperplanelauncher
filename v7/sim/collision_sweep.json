@@ -1,0 +1,1072 @@
+[
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "2 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "4 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "4 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "6 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "8 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "8 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "6 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "12.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "12.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "6 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "6 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "14 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "20 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "26 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "36 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "45 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "60 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "75 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "90 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "96 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "102 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "108 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "114 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "120 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "130 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "140 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "150 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "160 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "18.5 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "172 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "172 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "150 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "130 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "110 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "90 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "75 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "60 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "50 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "45 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900,
+   "bodies": [
+    "sled",
+    "trigger",
+    "sear_l",
+    "sear_r",
+    "link_l",
+    "link_r"
+   ],
+   "against": "*"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "trig_angle",
+   "expression": "0 deg"
+  }
+ },
+ {
+  "command": "parameters.change",
+  "params": {
+   "name": "sled_travel",
+   "expression": "0 mm"
+  }
+ },
+ {
+  "command": "inspect.interference",
+  "params": {
+   "budget_s": 900
+  }
+ }
+]

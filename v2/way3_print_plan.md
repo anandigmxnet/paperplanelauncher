@@ -1,6 +1,6 @@
 # Print plan — paper plane launcher, way 3
 
-Model: `paper_plane_launcher_way3.sc`. Printer: Bambu Lab X2D, bed 256 × 256 mm.
+Model: `v2/paper_plane_launcher_way3.sc`. Printer: Bambu Lab X2D, bed 256 × 256 mm.
 
 Both print files are sliced. Nothing is printed yet, so all fits are still untested.
 
@@ -11,18 +11,18 @@ Settings: 0.2 mm layers, 2 walls, 10 % infill. This is a prototype setting, not 
 
 | File | Parts | Time | Plastic | Supports |
 |---|---|---|---|---|
-| `print/sliced/plate_1_rail.gcode.3mf` | rail | 1 h 53 min | 67 g | none |
-| `print/sliced/plate_2_parts.gcode.3mf` | grip, sled, trigger, end cap | 2 h 21 min | 45 g | tree supports from the bed |
+| `v2/print/sliced/plate_1_rail.gcode.3mf` | rail | 1 h 53 min | 67 g | none |
+| `v2/print/sliced/plate_2_parts.gcode.3mf` | grip, sled, trigger, end cap | 2 h 21 min | 45 g | tree supports from the bed |
 
 Each file holds one plate. The printer screen offers only plate 1 of a file.
 
-`print/plates.json` is the plan: the model, the parts of each print file, its preset, and the parts that need room for supports.
+`v2/print/plates.json` is the plan: the model, the parts of each print file, its preset, and the parts that need room for supports.
 The shared print-files skill (`../.claude/skills/print-files/`) packs, slices and checks the files. Both files passed its check on 2026-12-22.
 
-- To slice again: `print/slice.sh plate_1_rail` or `print/slice.sh plate_2_parts`.
-- To check everything against the model: `bash ../.claude/skills/print-files/scripts/check.sh print/plates.json`.
+- To slice again: `v2/print/slice.sh plate_1_rail` or `v2/print/slice.sh plate_2_parts`.
+- To check everything against the model: `bash ../.claude/skills/print-files/scripts/check.sh v2/print/plates.json`.
 - The check lists the pocket for the guard foot as a bridge the plan accepts. It has not been printed yet, so look at it after the first print.
-- After a change of the rail, export it and turn it again with `print/turn_rail_diagonal.py`, as before.
+- After a change of the rail, export it and turn it again with `tools/turn_rail_diagonal.py`, as before.
 
 ## Parts
 

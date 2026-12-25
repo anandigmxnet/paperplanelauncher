@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Launcher v4 – sled release</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1b1b1d; }
+  header { padding: 12px 20px 0; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 2px 0; font-size: 14px; }
+  #stage { width: 100%; height: 68vh; background: #fff; border-top: 1px solid #d5d8dd; border-bottom: 1px solid #d5d8dd; }
+  #controls { display: flex; gap: 16px; align-items: center; padding: 10px 20px; flex-wrap: wrap; }
+  button { font-size: 15px; padding: 8px 18px; border-radius: 6px; border: 1px solid #1565c0; background: #1565c0; color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: #1565c0; }
+  label { font-size: 14px; }
+  input[type=range] { width: 260px; vertical-align: middle; }
+  #status { font-weight: 600; min-width: 330px; }
+  .legend { display: flex; gap: 18px; padding: 0 20px 12px; font-size: 13px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; background: var(--c); border: 1px solid #0003; }
+  text { font-family: system-ui, sans-serif; font-size: 3.4px; fill: #1b1b1d; }
+  .note { fill: #555; font-size: 3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Launcher v4 – how the sled is released</h1>
+  <p>Side view, to scale. The sled pushes on the short <b>sear block</b>. The block sits on its own steel pin, so the push goes into the rail.
+     The <b>link</b> only pulls the block up. It carries no sled force.</p>
+</header>
+
+<svg id="stage" viewBox="-6 -14 196 172" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d32f2f"/>
+    </marker>
+  </defs>
+  <!-- Everything inside is in millimetres with Z up. -->
+  <g id="world" transform="scale(1,-1)">
+    <g id="fixed"></g>
+    <g id="link"></g>
+    <g id="sear"></g>
+    <g id="trigger"></g>
+    <g id="sled"></g>
+    <g id="pins"></g>
+    <g id="forces"></g>
+  </g>
+  <g id="labels"></g>
+</svg>
+
+<div id="controls">
+  <button id="fire">Fire</button>
+  <button id="reload" class="secondary">Pull sled back</button>
+  <label>Trigger pressed: <input id="press" type="range" min="0" max="18.5" step="0.1" value="0"> <span id="angle">0.0°</span></label>
+  <span id="status"></span>
+</div>
+<div class="legend">
+  <span style="--c:#1b1b1d">rail and grip (black)</span>
+  <span style="--c:#1565c0">sled and trigger (blue)</span>
+  <span style="--c:#f57c00">sear block (new)</span>
+  <span style="--c:#7cb342">link, solid 2.6 × 8 mm (new)</span>
+  <span style="--c:#b8bcc2">steel pins</span>
+  <span style="--c:#d32f2f">force of the rubber band</span>
+</div>
+
+<script>
+"use strict";
+
+/** All sizes in millimetres. X runs to the front, Z up, rail top is Z = 0. */
+const SEAR_PIVOT = { x: 50, z: -32 };
+const TRIGGER_PIVOT = { x: 115, z: -32 };
+const STUD_HEIGHT = 11;            // both link studs sit this far above their pivot
+const FULL_PRESS_DEG = 18.5;       // the trigger's stop
+const SLED_TRAVEL_MAX = 172;
+const FOOT = { x0: 24, x1: 30, z0: -33.5, z1: -30 };
+
+/** Underside of the sear tooth. The sled foot must pass below these points. */
+const TOOTH_EDGE = [[30, -29.2], [30, -34], [31, -34], [42, -29.7], [42, -29.2], [50, -29.2]];
+
+const SHAPES = {
+  rail: [[0, 0], [190, 0], [190, -38], [0, -38]],
+  grip: [[24, -38], [95, -38], [95, -42], [72, -148], [32, -148], [55, -42], [24, -42]],
+  guardBar: [[80, -78], [155, -78], [155, -82], [79, -82]],
+  guardPost: [[151, -38], [155, -38], [155, -82], [151, -82]],
+  searPlate: [[30, -36.5], [50, -36.5], [56, -34.5], [56, -27], [44, -27], [44, -22], [30, -22]],
+  searBlock: [[30, -34], [31, -34], [42, -29.7], [42, -29.2], [50, -29.2], [56, -26], [56, -17.5], [45, -17.5], [45, -22], [30, -22]],
+  triggerPlate: [[108, -44], [108, -31], [113, -28], [120.5, -28], [120.5, -16.5], [125.5, -16.5], [125.5, -38.8],
+                 [130.5, -38.8], [130.5, -42], [122, -44]],
+  triggerOuter: [[109, -29], [115, -29], [125.5, -23.5], [125.5, -16.5], [109, -16.5]],
+  triggerCross: [[108, -44], [108, -40.7], [116, -38.1], [122, -38.1], [122, -44]],
+  triggerBlade: [[114, -43], [120, -43], [126, -74], [120, -74]],
+  sledPlate: [[5, 0.4], [30, 0.4], [30, 4.4], [5, 4.4]],
+  sledSkirt: [[5, -15], [30, -15], [30, 0.4], [5, 0.4]],
+  sledHookLeg: [[24, -34], [30, -34], [30, 4.3], [24, 4.3]],
+  sledFoot: [[FOOT.x0, FOOT.z0], [FOOT.x1, FOOT.z0], [FOOT.x1, FOOT.z1], [FOOT.x0, FOOT.z1]],
+};
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+const layer = id => document.getElementById(id);
+
+function add(parent, tag, attrs) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  parent.appendChild(node);
+  return node;
+}
+
+function polygon(parent, points, fill, opacity = 1, stroke = "#0008") {
+  return add(parent, "polygon", {
+    points: points.map(p => p.join(",")).join(" "),
+    fill, "fill-opacity": opacity, stroke, "stroke-width": 0.25,
+  });
+}
+
+function circle(parent, centre, radius, fill) {
+  return add(parent, "circle", { cx: centre.x, cy: centre.z, r: radius, fill, stroke: "#0008", "stroke-width": 0.25 });
+}
+
+/** Labels live outside the flipped group, so their text reads the right way up. */
+function label(text, x, z, cssClass = "") {
+  const node = add(layer("labels"), "text", { x, y: -z, class: cssClass });
+  node.textContent = text;
+  return node;
+}
+
+function drawFixedParts() {
+  const fixed = layer("fixed");
+  polygon(fixed, SHAPES.grip, "#1b1b1d", 0.9);
+  polygon(fixed, SHAPES.guardBar, "#1b1b1d", 0.9);
+  polygon(fixed, SHAPES.guardPost, "#1b1b1d", 0.9);
+  polygon(fixed, SHAPES.rail, "#1b1b1d", 0.16);
+  add(fixed, "line", { x1: 0, y1: -28, x2: 190, y2: -28, stroke: "#555", "stroke-width": 0.25, "stroke-dasharray": "2 1.5" });
+  label("bottom of the V groove, 28 mm deep", 132, -26.6, "note");
+  label("rail, 38 mm tall", 150, -6, "note");
+  label("grip 110 × 40 × 25 mm", 34, -120).setAttribute("fill", "#fff");
+  label("finger room 28 × 40 mm", 124, -92, "note");
+}
+
+function drawMovingParts() {
+  polygon(layer("link"), linkOutline(), "#7cb342");
+  polygon(layer("sear"), SHAPES.searPlate, "#e65100");
+  polygon(layer("sear"), SHAPES.searBlock, "#f57c00");
+  polygon(layer("trigger"), SHAPES.triggerBlade, "#1565c0");
+  polygon(layer("trigger"), SHAPES.triggerCross, "#0d47a1");
+  polygon(layer("trigger"), SHAPES.triggerPlate, "#1565c0");
+  polygon(layer("trigger"), SHAPES.triggerOuter, "#1e88e5");
+  polygon(layer("sled"), SHAPES.sledSkirt, "#1565c0", 0.55);
+  polygon(layer("sled"), SHAPES.sledPlate, "#1565c0");
+  polygon(layer("sled"), SHAPES.sledHookLeg, "#1565c0", 0.45);
+  polygon(layer("sled"), SHAPES.sledFoot, "#0d47a1");
+  circle(layer("pins"), SEAR_PIVOT, 1.5, "#b8bcc2");
+  circle(layer("pins"), TRIGGER_PIVOT, 1.5, "#b8bcc2");
+  circle(layer("sear"), studOf(SEAR_PIVOT), 2.5, "#ffe0b2");
+  circle(layer("trigger"), studOf(TRIGGER_PIVOT), 2.5, "#bbdefb");
+}
+
+const studOf = pivot => ({ x: pivot.x, z: pivot.z + STUD_HEIGHT });
+
+/** A flat bar with a round eye at each stud. */
+function linkOutline() {
+  const rear = studOf(SEAR_PIVOT), front = studOf(TRIGGER_PIVOT);
+  const eye = 4.7, half = 4, points = [];
+  for (let a = 90; a <= 270; a += 15) points.push(eyePoint(rear, eye, a));
+  points.push([rear.x + 3, rear.z - half], [front.x - 3, front.z - half]);
+  for (let a = -90; a <= 90; a += 15) points.push(eyePoint(front, eye, a));
+  points.push([front.x - 3, front.z + half], [rear.x + 3, rear.z + half]);
+  return points;
+}
+
+function eyePoint(centre, radius, degrees) {
+  const a = degrees * Math.PI / 180;
+  return [centre.x + radius * Math.cos(a), centre.z + radius * Math.sin(a)];
+}
+
+/** Turns a point clockwise about a pivot, as seen in this side view. */
+function turned(point, pivot, degrees) {
+  const a = degrees * Math.PI / 180, x = point[0] - pivot.x, z = point[1] - pivot.z;
+  return [pivot.x + x * Math.cos(a) + z * Math.sin(a), pivot.z - x * Math.sin(a) + z * Math.cos(a)];
+}
+
+function toothHitsFoot(searDeg, sledTravel) {
+  const gap = 0.05;
+  return samplesAlong(TOOTH_EDGE).some(point => {
+    const [x, z] = turned(point, SEAR_PIVOT, searDeg);
+    return x > FOOT.x0 + sledTravel + gap && x < FOOT.x1 + sledTravel - gap && z > FOOT.z0 && z < FOOT.z1 - gap;
+  });
+}
+
+function samplesAlong(polyline) {
+  const samples = [];
+  for (let i = 0; i + 1 < polyline.length; i++) {
+    for (let t = 0; t <= 1; t += 0.1) {
+      samples.push([polyline[i][0] + t * (polyline[i + 1][0] - polyline[i][0]),
+                    polyline[i][1] + t * (polyline[i + 1][1] - polyline[i][1])]);
+    }
+  }
+  return samples;
+}
+
+/** The returning foot wedges the tooth up. This is the smallest lift that lets it pass. */
+function liftNeededFor(sledTravel) {
+  for (let deg = 0; deg <= FULL_PRESS_DEG; deg += 0.25) {
+    if (!toothHitsFoot(deg, sledTravel)) return deg;
+  }
+  return FULL_PRESS_DEG;
+}
+
+const state = { pressDeg: 0, searDeg: 0, sledTravel: 0, sledSpeed: 0, mode: "locked" };
+
+function isHeldByTooth() {
+  return state.sledTravel < 0.5 && toothHitsFoot(state.searDeg, 1);
+}
+
+function render() {
+  const turn = -state.searDeg;
+  layer("sear").setAttribute("transform", `rotate(${turn} ${SEAR_PIVOT.x} ${SEAR_PIVOT.z})`);
+  layer("trigger").setAttribute("transform", `rotate(${turn} ${TRIGGER_PIVOT.x} ${TRIGGER_PIVOT.z})`);
+  const a = state.searDeg * Math.PI / 180;
+  layer("link").setAttribute("transform", `translate(${STUD_HEIGHT * Math.sin(a)} ${STUD_HEIGHT * (Math.cos(a) - 1)})`);
+  layer("sled").setAttribute("transform", `translate(${state.sledTravel} 0)`);
+  layer("forces").style.display = isHeldByTooth() ? "" : "none";
+  document.getElementById("angle").textContent = state.searDeg.toFixed(1) + "°";
+  document.getElementById("status").textContent = statusText();
+}
+
+function statusText() {
+  if (state.mode === "flying") return "Released – the sled shoots forward";
+  if (state.mode === "reloading") return "Pulling back – the foot lifts the tooth and it snaps in";
+  if (state.sledTravel > 1) return "Sled is at the front. Pull it back.";
+  return isHeldByTooth() ? "Locked – the tooth holds the sled foot" : "Tooth is clear";
+}
+
+function drawForces() {
+  const forces = layer("forces");
+  const line = (x1, z1, x2, z2) => add(forces, "line", {
+    x1, y1: z1, x2, y2: z2, stroke: "#d32f2f", "stroke-width": 0.9, "marker-end": "url(#arrow)" });
+  line(8, -31.7, 23, -31.7);
+  line(31, -31.7, 47.5, -31.9);
+  label("band pulls the sled", 0, -46, "note").setAttribute("fill", "#d32f2f");
+  label("push ends in the steel pin", 0, -50, "note").setAttribute("fill", "#d32f2f");
+}
+
+function drawLabels() {
+  label("sled", 8, 8);
+  label("sear block", 33, -12.5);
+  label("link (pull only)", 70, -12.5);
+  label("trigger", 128, -55);
+  label("sear pin", 42, -41.5, "note");
+  label("trigger pin", 96, -34, "note");
+}
+
+function step(seconds) {
+  if (state.mode === "flying") flySled(seconds);
+  if (state.mode === "reloading") pullSledBack(seconds);
+  if (state.mode === "firing") pressTrigger(seconds);
+  state.searDeg = Math.max(state.pressDeg, liftNeededFor(state.sledTravel));
+  if (state.mode === "locked" && state.sledTravel < 0.5 && !isHeldByTooth()) state.mode = "flying";
+  render();
+}
+
+function pressTrigger(seconds) {
+  state.pressDeg = Math.min(FULL_PRESS_DEG, state.pressDeg + 45 * seconds);
+  syncSlider();
+  if (!toothHitsFoot(state.pressDeg, 1)) state.mode = "flying";
+}
+
+/** The band pulls hardest at the start, so the sled speeds up fast and then coasts. */
+function flySled(seconds) {
+  const pull = 9000 * (1 - state.sledTravel / SLED_TRAVEL_MAX) + 300;
+  state.sledSpeed += pull * seconds;
+  state.sledTravel += state.sledSpeed * seconds;
+  if (state.sledTravel >= SLED_TRAVEL_MAX) {
+    state.sledTravel = SLED_TRAVEL_MAX;
+    state.sledSpeed = 0;
+    state.mode = "locked";
+    state.pressDeg = 0;
+    syncSlider();
+  }
+}
+
+function pullSledBack(seconds) {
+  state.sledTravel = Math.max(0, state.sledTravel - 70 * seconds);
+  if (state.sledTravel === 0) state.mode = "locked";
+}
+
+function syncSlider() {
+  document.getElementById("press").value = state.pressDeg;
+}
+
+document.getElementById("fire").onclick = () => {
+  if (state.sledTravel < 0.5) state.mode = "firing";
+};
+document.getElementById("reload").onclick = () => {
+  state.pressDeg = 0;
+  syncSlider();
+  if (state.sledTravel > 0) state.mode = "reloading";
+};
+document.getElementById("press").oninput = event => {
+  if (state.mode === "locked") state.pressDeg = Number(event.target.value);
+};
+
+drawFixedParts();
+drawMovingParts();
+drawForces();
+drawLabels();
+
+let last = performance.now();
+function frame(now) {
+  step(Math.min(0.03, (now - last) / 1000));
+  last = now;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
