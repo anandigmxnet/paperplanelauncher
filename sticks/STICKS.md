@@ -31,10 +31,15 @@ Last seen: 2026-12-25
 
 ## Stick B
 
-Last seen: 2026-12-25, before it had a name
+Last seen: 2026-12-25
 
-- `launcher_v7_0_fit_test_black.gcode.3mf` (not up to date)
-- `launcher_v7_1_black_rail.gcode.3mf` (not up to date)
-- `launcher_v7_2_black_grip_release_loader.gcode.3mf` (not up to date)
-- `launcher_v7_3_blue_inlay_sled_trigger_plates.gcode.3mf` (not up to date)
-- `launcher_v7_4_loader_pusher_loose.gcode.3mf` (not up to date)
+- `launcher_v8_0_fit_test_three_gaps_black.gcode.3mf`
+- `launcher_v8_1_black_rail.gcode.3mf`
+- `launcher_v8_2_black_grip_release_loader.gcode.3mf`
+- `launcher_v8_3_blue_AFTER_FIT_TEST.gcode.3mf`
+- `launcher_v8_4_loader_pusher_loose.gcode.3mf`
+- `old/launcher_v7_0_fit_test_black.gcode.3mf`
+- `old/launcher_v7_1_black_rail.gcode.3mf`
+- `old/launcher_v7_2_black_grip_release_loader.gcode.3mf`
+- `old/launcher_v7_3_blue_inlay_sled_trigger_plates.gcode.3mf`
+- `old/launcher_v7_4_loader_pusher_loose.gcode.3mf`
