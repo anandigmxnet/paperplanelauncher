@@ -372,4 +372,24 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - Sled: the V pusher is replaced by a flat blade, 5 mm wide (`V7_Pusher`). It fits every inlay with a floor of 6 mm or more.
 - Suppressed, not deleted: `V6_VCut`, `V6_WallTopInnerRound`, `V6_Pusher`.
 - Checked: inlay, front plate, sled and rail overlap nothing at rest. Sled overlaps nothing at travel 90 and 172 mm.
-- Open: frame floor is still 10 mm, not 8 mm. Pull flaps unchanged. Nothing sliced yet.
+- Open: nothing sliced yet.
+
+### Frame floor 8 mm
+
+- The underside of the rail is 2 mm higher (`floor_lift`, cut `V7_FloorThinner`). The floor under the inlay is 8 mm: 2 mm above the 4 mm pins, 2 mm below.
+- Grip and hand cover are moved up 2 mm (`V7_GripUp`). Finger room in the trigger guard is 38 mm, was 40 mm.
+- The hand cover has two 1.5 mm deep pockets under the sears (`V7_SearReliefL/R`). It is 2.5 mm thick there.
+- The nut slots of the two rear grip screws are 2 mm higher. The screws stay M3 x 12 countersunk.
+- The guard foot is 3 mm thick, was 4 mm. The wall between its pocket and its nut slot is 1.3 mm, was 2.3 mm.
+- The two pegs for the trigger band on the rail are 2 mm higher (`trig_peg_z` 34.5). The band is stretched about 2 mm more.
+- The nut slots of the end cap are open at the bottom now.
+- Front plate screws sit at z -32.
+- Checked, 0 overlaps of all 14 bodies: locked, trigger at 12.5 deg, trigger at 18.5 deg with sled at 60 mm, sled at 172 mm.
+
+### Stronger sled
+
+- Both flap arms are raised to the top of the sled (`V7_ArmRiserL/R`).
+- A 4 mm bridge over the rail joins the two arms behind the sled plate (`V7_RearBridge`). The flaps no longer hang on one arm each.
+- The pull flaps are taller: 43 mm, was 25 mm (`V7_FlapTallL/R`).
+- The sled prints top side down, so the bridge lies on the bed and all joints are inside the layers.
+- Checked: sled overlaps nothing at rest and at 172 mm.
