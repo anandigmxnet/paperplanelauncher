@@ -391,5 +391,6 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - Both flap arms are raised to the top of the sled (`V7_ArmRiserL/R`).
 - A 4 mm bridge over the rail joins the two arms behind the sled plate (`V7_RearBridge`). The flaps no longer hang on one arm each.
 - The pull flaps are taller: 43 mm, was 25 mm (`V7_FlapTallL/R`).
+- The diagonal gussets behind the flaps run over the full 43 mm now (`V5_FlapRibL`, mirrored). Each is a triangle 9 mm deep and 17 mm wide.
 - The sled prints top side down, so the bridge lies on the bed and all joints are inside the layers.
 - Checked: sled overlaps nothing at rest and at 172 mm.
