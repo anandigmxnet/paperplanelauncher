@@ -357,3 +357,19 @@ Plan: `print/v6/print_ready/plates.json`. Ironing is on. Three files instead of 
 - Measure the length of the 4 mm pins and set `pin_len`. The model assumes 40 mm.
 - Look at the supports in the preview, above all in the sled grooves and in the front band holders.
 - Grip details, flat tooth face and trigger blade edges are still as noted under v4.
+
+## v7 — U channel as a slide-in inlay (in work)
+
+File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_v6.sc`.
+
+- The V in the rail is gone. The rail has a pocket, open at the front.
+- `inlay`: a 300 mm bar that slides into the pocket from the front. The end cap stops it at the rear.
+- Channel in the inlay: flat floor 8 mm (`u_bottom`), 14 mm at the top (`u_top`), 50 mm deep. The channel sketch `V7_ChannelSketch` uses plain numbers.
+- The pocket is stepped: 28 mm wide above z -7, 22 mm wide below. Reason: the rail has 3 mm deep sled grooves on the outside at z -15 to -10. A straight 28 mm pocket would cut into them.
+- Frame wall beside the upper inlay: 3 mm (`frame_wall`). Play per side: 0.25 mm (`inlay_clr`).
+- A 1 mm tongue on each side of the inlay, at z -24 to -20, runs in a groove of the rail. It keeps the inlay from lifting.
+- `front_plate`: 4 mm, closes the pocket, window 23 mm wide for the plane. Two M3 screws at y ±8, z -33 into ruthex M3 inserts. Insert holes in the rail: 4.0 mm wide, 7.5 mm deep.
+- Sled: the V pusher is replaced by a flat blade, 5 mm wide (`V7_Pusher`). It fits every inlay with a floor of 6 mm or more.
+- Suppressed, not deleted: `V6_VCut`, `V6_WallTopInnerRound`, `V6_Pusher`.
+- Checked: inlay, front plate, sled and rail overlap nothing at rest. Sled overlaps nothing at travel 90 and 172 mm.
+- Open: frame floor is still 10 mm, not 8 mm. Pull flaps unchanged. Nothing sliced yet.
