@@ -2,3 +2,4 @@ start-solidcraft.log
 .~*.lock
 __pycache__/
 slicer_work/
+*.sc.bak
