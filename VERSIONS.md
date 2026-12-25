@@ -2,15 +2,18 @@
 
 Each version is its own design file. An old file is never changed again.
 A new version starts as a copy of the latest file, with the next number.
+Each version has its own folder: `v1` to `v7`, with the design file, `pictures`, `sim` and `print`.
+Start with `HANDOVER.md` for the current state.
 
 | Version | Design file | Print files | What changed |
 |---|---|---|---|
-| v1 | `paper_plane_launcher.sc` | - | First model from the handover. |
-| v2 | `paper_plane_launcher_way3.sc` | `print/stl`, `print/print_ready`, `print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `way3_print_plan.md`. |
-| v3 | `paper_plane_launcher_v3.sc` | `print/v3` | Hooked front band holders, sharper nose, colour theme. |
-| v4 | `paper_plane_launcher_v4.sc` | `print/v4` | New sled release with a sear block, bigger grip, deeper V. |
-| v5 | `paper_plane_launcher_v5.sc` | `print/v5` | Wider rail with an exchangeable V inlay, sled fits every inlay. Dropped, see v6. |
-| v6 | `paper_plane_launcher_v6.sc` | `print/v6` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
+| v1 | `v1/paper_plane_launcher.sc` | - | First model from the handover. |
+| v2 | `v2/paper_plane_launcher_way3.sc` | `v2/print/stl`, `v2/print/print_ready`, `v2/print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `v2/way3_print_plan.md`. |
+| v3 | `v3/paper_plane_launcher_v3.sc` | `v3/print` | Hooked front band holders, sharper nose, colour theme. |
+| v4 | `v4/paper_plane_launcher_v4.sc` | `v4/print` | New sled release with a sear block, bigger grip, deeper V. |
+| v5 | `v5/paper_plane_launcher_v5.sc` | `v5/print` | Wider rail with an exchangeable V inlay, sled fits every inlay. Dropped, see v6. |
+| v6 | `v6/paper_plane_launcher_v6.sc` | `v6/print` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
+| v7 | `v7/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. **Current version.** |
 
 ## v3
 
@@ -60,16 +63,16 @@ White is not used yet. It would suit the end cap or the sled if a third colour i
 ### Print files
 
 Sliced for the X2D with 0.2 mm layers, 2 walls and 10 % infill. One file per plate, grouped by colour.
-The plan is `print/v3/print_ready/plates.json`. All three files passed the check of the print-files skill.
+The plan is `v3/print/print_ready/plates.json`. All three files passed the check of the print-files skill.
 
-| File in `print/v3/sliced` | Colour | Parts | Time | Plastic | Supports |
+| File in `v3/print/sliced` | Colour | Parts | Time | Plastic | Supports |
 |---|---|---|---|---|---|
 | `black_1_rail.gcode.3mf` | black | rail | 2 h 17 min | 73 g | tree supports, also along both sides |
 | `black_2_grip.gcode.3mf` | black | grip | 1 h 31 min | 25 g | tree supports |
 | `blue_1_sled_trigger_end_cap.gcode.3mf` | blue | sled, trigger, end cap | 1 h 02 min | 20 g | tree supports on sled and trigger |
 
 - The rail fills 91 % of the bed, so the grip cannot share its plate. Black needs two plates.
-- `plate_layout.png` in `print/v3/sliced` shows the three plates to scale.
+- `plate_layout.png` in `v3/print/sliced` shows the three plates to scale.
 - The slicer puts supports along both sides of the rail too, not only under the pocket. Check in the preview that none sit in the sled grooves.
 - The rail is sliced with supports. Without them the ceiling of the guard-foot pocket (6.4 mm wide, 4 mm above the bed) fails the check. v2's rail has the same spot.
 - The slicer cannot print the trigger's rods and catch teeth black. The whole trigger is blue.
@@ -101,14 +104,14 @@ Sliced, not printed yet. Every part except the end cap changed, so no v3 print f
 - The tooth is clear at 12.5 degrees. The trigger stops against the rail underside at 18.5 degrees.
 - When the sled is pulled back, its foot lifts the tooth by the sloped underside and the tooth snaps in behind it.
 - A small rubber band between the pegs on rail and trigger returns the trigger, as in v3.
-- `sim/v4_release.html` shows the mechanism moving. Open it in a browser.
+- `v4/sim/v4_release.html` shows the mechanism moving. Open it in a browser.
 
 ### Print files
 
-The plan is `print/v4/print_ready/plates.json`. All five files passed the check of the print-files skill.
+The plan is `v4/print/print_ready/plates.json`. All five files passed the check of the print-files skill.
 The mechanism parts use the new preset `solid_0.20_support`: 100 % infill and 3 walls.
 
-| File in `print/v4/sliced` | Colour | Parts | Infill | Time | Plastic |
+| File in `v4/print/sliced` | Colour | Parts | Infill | Time | Plastic |
 |---|---|---|---|---|---|
 | `black_1_rail.gcode.3mf` | black | rail | 10 % | 2 h 50 min | 92 g |
 | `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 00 min | 46 g |
@@ -243,10 +246,10 @@ Sliced, not printed yet. The v4 print files do not fit v5: every part but the gr
 
 ### v5 print files
 
-Plan: `print/v5/print_ready/plates.json`. All five files and the model passed the check of the print-files skill.
+Plan: `v5/print/print_ready/plates.json`. All five files and the model passed the check of the print-files skill.
 All files have ironing on the top faces (presets `proto_smooth_0.20_support` and `solid_smooth_0.20_support`).
 
-| File in `print/v5/sliced` | Colour | Parts | Infill | Time | Plastic |
+| File in `v5/print/sliced` | Colour | Parts | Infill | Time | Plastic |
 |---|---|---|---|---|---|
 | `black_1_rail.gcode.3mf` | black | rail | 10 % | 3 h 54 min | 104 g |
 | `black_2_grip.gcode.3mf` | black | grip | 10 % | 2 h 21 min | 49 g |
@@ -260,7 +263,7 @@ All files have ironing on the top faces (presets `proto_smooth_0.20_support` and
 ### v5 was dropped
 
 - The inlay was dropped on 2026-12-23. The user wants a fixed V.
-- The saved v5 file has a 40 mm inlay and one failed rounding on the pull flaps. Its print files in `print/v5` are from the 50 mm inlay and do not match the file any more. Do not print v5.
+- The saved v5 file has a 40 mm inlay and one failed rounding on the pull flaps. Its print files in `v5/print` are from the 50 mm inlay and do not match the file any more. Do not print v5.
 
 ## v6
 
@@ -307,9 +310,9 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 ### Engraving
 
-- Both V walls carry a strip of 12 alien glyphs on the outside. The glyphs are the user's picture, `print/tools/alien_glyphs.jpg`.
+- Both V walls carry a strip of 12 alien glyphs on the outside. The glyphs are the user's picture, `tools/alien_glyphs.jpg`.
 - The strip is 225 mm long and 24 mm tall, from x 50 to 275, and 0.6 mm deep. It reads left to right on both walls.
-- `print/tools/trace_glyphs.py` traces the picture into outlines. `print/tools/alien_engraving.py` turns the outlines into steps for the app.
+- `tools/trace_glyphs.py` traces the picture into outlines. `tools/alien_engraving.py` turns the outlines into steps for the app.
 - Tried and removed before: a shark mouth, and a self-made glyph row with an alien head.
 
 ### Steel pins
@@ -328,16 +331,16 @@ Sliced, not printed yet. v6 is v5 without the inlay.
 
 ### Print files
 
-Plan: `print/v6/print_ready/plates.json`. Ironing is on. Three files instead of four.
+Plan: `v6/print/print_ready/plates.json`. Ironing is on. Three files instead of four.
 
-| File in `print/v6/sliced` | Colour | Parts | Time | Plastic |
+| File in `v6/print/sliced` | Colour | Parts | Time | Plastic |
 |---|---|---|---|---|
 | `black_1_rail.gcode.3mf` | black | rail, 10 % infill | 4 h 54 min | 158 g |
 | `black_2_grip_sears_links_loader_bits.gcode.3mf` | black | grip, hand cover (10 %), sear_l, sear_r, link_l, link_r (100 %), nine small loader parts | 2 h 41 min | 64 g |
 | `blue_1_sled_trigger_end_cap_solid.gcode.3mf` | blue | sled, trigger, end cap, 100 % | 2 h 47 min | 83 g |
 
 - Why not one plate: the rail fills the bed diagonal. The grip does not fit beside it once both have room for their supports. Blue needs its own file, because the print files use one filament.
-- The second file mixes solid and light parts. Make it with `bash print/tools/slice_mixed_plate.sh print/v6/print_ready/plates.json black_2_grip_sears_links_loader_bits sear_l sear_r link_l link_r`. The plain `slice.sh` would print the sears and links with 10 % infill.
+- The second file mixes solid and light parts. Make it with `bash tools/slice_mixed_plate.sh v6/print/print_ready/plates.json black_2_grip_sears_links_loader_bits sear_l sear_r link_l link_r`. The plain `slice.sh` would print the sears and links with 10 % infill.
 - The nine loader parts (`print_ready/loader/`) are copies from `nerfmagazinloader/starter_set/print_ready`: lever_pivot_pin, lever_link_pin, follower_bead, flap_bump_0_27, flap_bump_0_45, and since 17:40 on 2026-12-23, added by the loader session, driver_journal, journal_bearing, tongue_lever, centre_post_bushing (these four solid). Which parts are solid is listed under `solid_parts` in the plan.
 - Added on 2026-12-23, also copies from the loader and printed solid: driver_journal, journal_bearing, tongue_lever, centre_post_bushing. The slice command then also names these four as solid parts. The lever has the follower built in, so `follower_bead` is a spare now.
 - Check result: all three files `ok`. The model check lists the five loader parts as faults, because they are not bodies of the launcher model. They are byte-identical to the loader's files.
@@ -358,9 +361,9 @@ Plan: `print/v6/print_ready/plates.json`. Ironing is on. Three files instead of 
 - Look at the supports in the preview, above all in the sled grooves and in the front band holders.
 - Grip details, flat tooth face and trigger blade edges are still as noted under v4.
 
-## v7 — U channel as a slide-in inlay (in work)
+## v7 — U channel as a slide-in inlay
 
-File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_v6.sc`.
+File: `v7/paper_plane_launcher_v7.sc`. v6 stays untouched in `v6/paper_plane_launcher_v6.sc`.
 
 - The V in the rail is gone. The rail has a pocket, open at the front.
 - `inlay`: a 300 mm bar that slides into the pocket from the front. The end cap stops it at the rear.
@@ -378,7 +381,8 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - The underside of the rail is 2 mm higher (`floor_lift`, cut `V7_FloorThinner`). The floor under the inlay is 8 mm: 2 mm above the 4 mm pins, 2 mm below.
 - Grip and hand cover are moved up 2 mm (`V7_GripUp`). Finger room in the trigger guard is 38 mm, was 40 mm.
 - The hand cover has two 1.5 mm deep pockets under the sears (`V7_SearReliefL/R`). It is 2.5 mm thick there.
-- The nut slots of the two rear grip screws are 2 mm higher. The screws stay M3 x 12 countersunk.
+- The nut slots of the two rear grip screws are 2 mm higher.
+- **Screws changed, measured on 2026-12-25:** the two rear grip screws are M3 x 10 countersunk (M3 x 12 is 1 mm too long and hits solid plastic). The guard screw is M3 x 6 countersunk (M3 x 8 is 2 mm too long).
 - The guard foot is 3 mm thick, was 4 mm. The wall between its pocket and its nut slot is 1.3 mm, was 2.3 mm.
 - The two round pegs for the trigger band are flat tabs now, flush with the underside of the rail (`V7_TrigBandTab...`). Pegs 2 mm higher made the sled foot hit them at 110 mm travel, and a rib under the rail kept it from lying flat on the bed.
 - The nut slots of the end cap are open at the bottom now.
@@ -407,7 +411,7 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - Catch leg: 6 mm thick below z -11.5, was 3 mm (`V7_CatchThick...`).
 - Checked after this: all 14 bodies at rest, and the sled at 20, 60, 90, 102, 110, 140, 172 mm with the trigger pulled: 0 overlaps. Lock proof at 2 mm: 18.0 mm3 per side.
 
-### Print files (`print/v7/sliced`, plan `print/v7/print_ready/plates.json`)
+### Print files (`v7/print/sliced`, plan `v7/print/print_ready/plates.json`)
 
 | File | Colour | Parts |
 |---|---|---|
@@ -416,7 +420,7 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 | `black_2_grip_release_loader` | black | grip, hand cover, sears and links, eight loader parts |
 | `blue_1_inlay_sled_trigger_plates` | blue | inlay, sled, trigger, end cap, front plate |
 
-- Slice with `bash print/tools/slice_strong_plate.sh print/v7/print_ready/plates.json <file>`.
+- Slice with `bash tools/slice_strong_plate.sh v7/print/print_ready/plates.json <file>`.
 - `part_strength` in the plan: `solid` is 100 % and 3 walls, `strong` is 15 % gyroid and 4 walls (sled). Everything else is 10 % and 2 walls.
 - `solid_zones` in the plan: boxes in model coordinates that print solid. Sled: catch and rubber mounts. Rail: front rubber mounts, both steel pins, grip and guard screws, thread inserts.
 - A zone changes only the infill. With another wall count the slicer closes the walls at the edge of the zone and cuts the part in two there.
@@ -430,12 +434,12 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - At 4 and 8 deg with the sled at rest the sear tooth brushes the foot by at most 0.09 mm (0.01 mm3) while it swings.
 - Release at 12.5 deg: free. Shot at 18.5 deg, 20 sled positions from 0 to 172 mm: 0 overlaps.
 - Way back with the trigger at rest, 9 positions from 172 to 45 mm: 0 overlaps.
-- Snap-in (`print/tools/simulate_snap_in.py`): the foot meets the sears at 28 mm, lifts them to 12 deg at 16 mm, and they fall back to 0 when the sled is home. The stop is at 18.5 deg.
+- Snap-in (`v7/sim/simulate_snap_in.py`): the foot meets the sears at 28 mm, lifts them to 12 deg at 16 mm, and they fall back to 0 when the sled is home. The stop is at 18.5 deg.
 - Not covered: forces, bending, friction, rubber bands.
 
 ### Looser pusher for the magazine loader
 
-- Print file `print/v7/loader_pusher/sliced/loader_pusher_loose`: black, 23 min, 8 g. Its own plan is in `print/v7/loader_pusher/print_ready`.
+- Print file `v7/print/loader_pusher/sliced/loader_pusher_loose`: black, 23 min, 8 g. Its own plan is in `v7/print/loader_pusher/print_ready`.
 - `pusher_head` and `tongue_carrier` are 8.1 mm wide, were 8.5 mm. The head is also 0.4 mm shorter. Play in the guide is 0.55 mm per side, was 0.35 mm.
 - The printed guide stays. The new parts replace the two old ones.
-- Made from the loader's STL files by `print/tools/loosen_loader_pusher.py`. The loader model itself is not changed. The fit is not tried.
+- Made from the loader's STL files by `tools/loosen_loader_pusher.py`. The loader model itself is not changed. The fit is not tried.

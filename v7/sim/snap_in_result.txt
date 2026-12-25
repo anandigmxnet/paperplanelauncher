@@ -1,0 +1,25 @@
+lifts the tooth: True | lock at 2 mm: 18.0 mm3
+sled   48 mm:  sear at 0.00 deg
+sled   44 mm:  sear at 0.00 deg
+sled   40 mm:  sear at 0.00 deg
+sled   36 mm:  sear at 0.00 deg
+sled   34 mm:  sear at 0.00 deg
+sled   32 mm:  sear at 0.00 deg
+sled   31 mm:  sear at 0.00 deg
+sled   30 mm:  sear at 0.00 deg
+sled   29 mm:  sear at 0.00 deg
+sled   28 mm:  sear at 0.50 deg
+sled   27 mm:  sear at 3.00 deg
+sled   26 mm:  sear at 4.75 deg
+sled   25 mm:  sear at 6.25 deg
+sled   24 mm:  sear at 7.50 deg
+sled   22 mm:  sear at 9.50 deg
+sled   20 mm:  sear at 10.75 deg
+sled   16 mm:  sear at 12.00 deg
+sled   12 mm:  sear at 12.00 deg
+sled    8 mm:  sear at 12.00 deg
+sled    4 mm:  sear at 12.00 deg
+sled    2 mm:  sear at 12.00 deg
+sled    1 mm:  sear at 11.75 deg
+sled  0.5 mm:  sear at 11.50 deg
+sled    0 mm:  sear at 0.00 deg
