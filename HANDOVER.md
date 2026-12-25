@@ -13,7 +13,7 @@ State: 2026-12-25. Current version: **v7**. It is designed, simulated and sliced
 | Folder | Content |
 |---|---|
 | `v1` to `v7` | One folder per version. Old versions are never changed. |
-| `vN/*.sc` | The design file for SolidCraft |
+| `vN/cad` | The complete CAD file of the version. `.sc` is for SolidCraft, `.step` (v7) for any other CAD program. |
 | `vN/pictures` | Pictures of the version |
 | `vN/sim` | Simulations and their results. Start with `results.md`. |
 | `vN/print` | `stl`: parts. `print_ready`: parts on their print face, with the plan `plates.json`. `sliced`: files for the printer. |
@@ -28,8 +28,8 @@ State: 2026-12-25. Current version: **v7**. It is designed, simulated and sliced
 
 | File | Use |
 |---|---|
-| `v7/paper_plane_launcher_v7.sc` | The original with all steps and parameters. Change things here. |
-| `v7/paper_plane_launcher_v7.step` | For any other CAD program (Fusion, FreeCAD, Onshape). Exact shapes, no history. |
+| `v7/cad/paper_plane_launcher_v7.sc` | The original with all steps and parameters. Change things here. |
+| `v7/cad/paper_plane_launcher_v7.step` | For any other CAD program (Fusion, FreeCAD, Onshape). Exact shapes, no history. |
 
 - The STEP file holds all 14 parts with their names, in assembled position.
 - It was read back with a second CAD kernel: 14 valid solids, same total volume.

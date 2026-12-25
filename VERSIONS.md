@@ -2,18 +2,18 @@
 
 Each version is its own design file. An old file is never changed again.
 A new version starts as a copy of the latest file, with the next number.
-Each version has its own folder: `v1` to `v7`, with the design file, `pictures`, `sim` and `print`.
+Each version has its own folder: `v1` to `v7`, with `cad`, `pictures`, `sim` and `print`.
 Start with `HANDOVER.md` for the current state.
 
 | Version | Design file | Print files | What changed |
 |---|---|---|---|
-| v1 | `v1/paper_plane_launcher.sc` | - | First model from the handover. |
-| v2 | `v2/paper_plane_launcher_way3.sc` | `v2/print/stl`, `v2/print/print_ready`, `v2/print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `v2/way3_print_plan.md`. |
-| v3 | `v3/paper_plane_launcher_v3.sc` | `v3/print` | Hooked front band holders, sharper nose, colour theme. |
-| v4 | `v4/paper_plane_launcher_v4.sc` | `v4/print` | New sled release with a sear block, bigger grip, deeper V. |
-| v5 | `v5/paper_plane_launcher_v5.sc` | `v5/print` | Wider rail with an exchangeable V inlay, sled fits every inlay. Dropped, see v6. |
-| v6 | `v6/paper_plane_launcher_v6.sc` | `v6/print` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
-| v7 | `v7/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. **Current version.** |
+| v1 | `v1/cad/paper_plane_launcher.sc` | - | First model from the handover. |
+| v2 | `v2/cad/paper_plane_launcher_way3.sc` | `v2/print/stl`, `v2/print/print_ready`, `v2/print/sliced` | "Way 3" mechanism, hand guard, honeycomb, band cages. See `v2/way3_print_plan.md`. |
+| v3 | `v3/cad/paper_plane_launcher_v3.sc` | `v3/print` | Hooked front band holders, sharper nose, colour theme. |
+| v4 | `v4/cad/paper_plane_launcher_v4.sc` | `v4/print` | New sled release with a sear block, bigger grip, deeper V. |
+| v5 | `v5/cad/paper_plane_launcher_v5.sc` | `v5/print` | Wider rail with an exchangeable V inlay, sled fits every inlay. Dropped, see v6. |
+| v6 | `v6/cad/paper_plane_launcher_v6.sc` | `v6/print` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
+| v7 | `v7/cad/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. **Current version.** |
 
 ## v3
 
@@ -363,7 +363,7 @@ Plan: `v6/print/print_ready/plates.json`. Ironing is on. Three files instead of 
 
 ## v7 — U channel as a slide-in inlay
 
-File: `v7/paper_plane_launcher_v7.sc`. v6 stays untouched in `v6/paper_plane_launcher_v6.sc`.
+File: `v7/cad/paper_plane_launcher_v7.sc`. v6 stays untouched in `v6/cad/paper_plane_launcher_v6.sc`.
 
 - The V in the rail is gone. The rail has a pocket, open at the front.
 - `inlay`: a 300 mm bar that slides into the pocket from the front. The end cap stops it at the rear.

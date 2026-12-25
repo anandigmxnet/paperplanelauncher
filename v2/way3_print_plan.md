@@ -1,6 +1,6 @@
 # Print plan — paper plane launcher, way 3
 
-Model: `v2/paper_plane_launcher_way3.sc`. Printer: Bambu Lab X2D, bed 256 × 256 mm.
+Model: `v2/cad/paper_plane_launcher_way3.sc`. Printer: Bambu Lab X2D, bed 256 × 256 mm.
 
 Both print files are sliced. Nothing is printed yet, so all fits are still untested.
 
