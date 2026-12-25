@@ -354,7 +354,7 @@ Plan: `print/v6/print_ready/plates.json`. Ironing is on. Three files instead of 
 
 ### Still to do
 
-- Measure the length of the 4 mm pins and set `pin_len`. The model assumes 40 mm.
+- The 4 mm pins are 40 mm long (confirmed by the user on 2026-12-25). `pin_len` is right.
 - Look at the supports in the preview, above all in the sled grooves and in the front band holders.
 - Grip details, flat tooth face and trigger blade edges are still as noted under v4.
 
@@ -432,3 +432,10 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - Way back with the trigger at rest, 9 positions from 172 to 45 mm: 0 overlaps.
 - Snap-in (`print/tools/simulate_snap_in.py`): the foot meets the sears at 28 mm, lifts them to 12 deg at 16 mm, and they fall back to 0 when the sled is home. The stop is at 18.5 deg.
 - Not covered: forces, bending, friction, rubber bands.
+
+### Looser pusher for the magazine loader
+
+- Print file `print/v7/loader_pusher/sliced/loader_pusher_loose`: black, 23 min, 8 g. Its own plan is in `print/v7/loader_pusher/print_ready`.
+- `pusher_head` and `tongue_carrier` are 8.1 mm wide, were 8.5 mm. The head is also 0.4 mm shorter. Play in the guide is 0.55 mm per side, was 0.35 mm.
+- The printed guide stays. The new parts replace the two old ones.
+- Made from the loader's STL files by `print/tools/loosen_loader_pusher.py`. The loader model itself is not changed. The fit is not tried.
