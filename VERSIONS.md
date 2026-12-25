@@ -381,7 +381,7 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - The hand cover has two 1.5 mm deep pockets under the sears (`V7_SearReliefL/R`). It is 2.5 mm thick there.
 - The nut slots of the two rear grip screws are 2 mm higher. The screws stay M3 x 12 countersunk.
 - The guard foot is 3 mm thick, was 4 mm. The wall between its pocket and its nut slot is 1.3 mm, was 2.3 mm.
-- The two pegs for the trigger band on the rail are 2 mm higher (`trig_peg_z` 34.5). The band is stretched about 2 mm more.
+- The two pegs for the trigger band stay at their v6 height. A rib under the rail, x 122 to 135, keeps the old 10 mm floor there to carry them (`V7_TrigPegRib`). Moving the pegs up was tried and made the sled foot hit them at 110 mm travel.
 - The nut slots of the end cap are open at the bottom now.
 - Front plate screws sit at z -32.
 - Checked, 0 overlaps of all 14 bodies: locked, trigger at 12.5 deg, trigger at 18.5 deg with sled at 60 mm, sled at 172 mm.
@@ -394,3 +394,10 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - The diagonal gussets behind the flaps run over the full 43 mm now (`V5_FlapRibL`, mirrored). Each is a triangle 9 mm deep and 17 mm wide.
 - The sled prints top side down, so the bridge lies on the bed and all joints are inside the layers.
 - Checked: sled overlaps nothing at rest and at 172 mm.
+
+### Stronger catch
+
+- The catch of the sled (leg, foot and bridge on each side) is 18 mm long, was 6 mm (`catch_back` 12 mm, features `V7_Catch...`). The catch face at the front did not move.
+- Lock proof: with the trigger at rest and the sled pushed 2 mm, each sear holds the foot with 18.0 mm3 overlap, as in v6.
+- Sweep with the trigger pulled (18.5 deg): sled at 6, 14, 26, 36, 45, 60, 75, 90, 100, 105, 110, 115, 120, 130, 140, 150, 160, 172 mm, 0 overlaps each. All 14 bodies at rest: 0 overlaps.
+- Not simulated: the foot pushing the sears down on the way back.
