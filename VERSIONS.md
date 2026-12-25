@@ -368,11 +368,10 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - The pocket is stepped: 28 mm wide above z -7, 22 mm wide below. Reason: the rail has 3 mm deep sled grooves on the outside at z -15 to -10. A straight 28 mm pocket would cut into them.
 - Frame wall beside the upper inlay: 3 mm (`frame_wall`). Play per side: 0.25 mm (`inlay_clr`).
 - A 1 mm tongue on each side of the inlay, at z -24 to -20, runs in a groove of the rail. It keeps the inlay from lifting.
-- `front_plate`: 4 mm, closes the pocket, window 23 mm wide for the plane. Two M3 screws at y ±8, z -33 into ruthex M3 inserts. Insert holes in the rail: 4.0 mm wide, 7.5 mm deep.
+- `front_plate`: 5 mm, closes the pocket, window 23 mm wide for the plane. Two M3 screws at y ±8, z -33 into ruthex M3 inserts. Insert holes in the rail: 4.0 mm wide, 7.5 mm deep.
 - Sled: the V pusher is replaced by a flat blade, 5 mm wide (`V7_Pusher`). It fits every inlay with a floor of 6 mm or more.
 - Suppressed, not deleted: `V6_VCut`, `V6_WallTopInnerRound`, `V6_Pusher`.
 - Checked: inlay, front plate, sled and rail overlap nothing at rest. Sled overlaps nothing at travel 90 and 172 mm.
-- Open: nothing sliced yet.
 
 ### Frame floor 8 mm
 
@@ -381,7 +380,7 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - The hand cover has two 1.5 mm deep pockets under the sears (`V7_SearReliefL/R`). It is 2.5 mm thick there.
 - The nut slots of the two rear grip screws are 2 mm higher. The screws stay M3 x 12 countersunk.
 - The guard foot is 3 mm thick, was 4 mm. The wall between its pocket and its nut slot is 1.3 mm, was 2.3 mm.
-- The two pegs for the trigger band stay at their v6 height. A rib under the rail, x 122 to 135, keeps the old 10 mm floor there to carry them (`V7_TrigPegRib`). Moving the pegs up was tried and made the sled foot hit them at 110 mm travel.
+- The two round pegs for the trigger band are flat tabs now, flush with the underside of the rail (`V7_TrigBandTab...`). Pegs 2 mm higher made the sled foot hit them at 110 mm travel, and a rib under the rail kept it from lying flat on the bed.
 - The nut slots of the end cap are open at the bottom now.
 - Front plate screws sit at z -32.
 - Checked, 0 overlaps of all 14 bodies: locked, trigger at 12.5 deg, trigger at 18.5 deg with sled at 60 mm, sled at 172 mm.
@@ -401,3 +400,24 @@ File: `paper_plane_launcher_v7.sc`. v6 stays untouched in `paper_plane_launcher_
 - Lock proof: with the trigger at rest and the sled pushed 2 mm, each sear holds the foot with 18.0 mm3 overlap, as in v6.
 - Sweep with the trigger pulled (18.5 deg): sled at 6, 14, 26, 36, 45, 60, 75, 90, 100, 105, 110, 115, 120, 130, 140, 150, 160, 172 mm, 0 overlaps each. All 14 bodies at rest: 0 overlaps.
 - Not simulated: the foot pushing the sears down on the way back.
+
+### Rubber mounts and release, stronger
+
+- Rubber pegs on sled and rail front: 5 mm deep along the pull, was 4 mm (`V7_SledPegDeeper...`, `V7_FrontPegDeeper...`). Added on the side the rubber does not touch.
+- Catch leg: 6 mm thick below z -11.5, was 3 mm (`V7_CatchThick...`).
+- Checked after this: all 14 bodies at rest, and the sled at 20, 60, 90, 102, 110, 140, 172 mm with the trigger pulled: 0 overlaps. Lock proof at 2 mm: 18.0 mm3 per side.
+
+### Print files (`print/v7/sliced`, plan `print/v7/print_ready/plates.json`)
+
+| File | Colour | Parts |
+|---|---|---|
+| `fit_test/sliced/fit_test_rail_inlay_40mm` | black | 40 mm of rail and inlay, to try the sliding fit. Print this first. |
+| `black_1_rail` | black | rail |
+| `black_2_grip_release_loader` | black | grip, hand cover, sears and links, eight loader parts |
+| `blue_1_inlay_sled_trigger_plates` | blue | inlay, sled, trigger, end cap, front plate |
+
+- Slice with `bash print/tools/slice_strong_plate.sh print/v7/print_ready/plates.json <file>`.
+- `part_strength` in the plan: `solid` is 100 % and 3 walls, `strong` is 15 % gyroid and 4 walls (sled). Everything else is 10 % and 2 walls.
+- `solid_zones` in the plan: boxes in model coordinates that print solid. Sled: catch and rubber mounts. Rail: front rubber mounts, both steel pins, grip and guard screws, thread inserts.
+- A zone changes only the infill. With another wall count the slicer closes the walls at the edge of the zone and cuts the part in two there.
+- The loader parts are the content of the loader's print file `pins_bump_and_fixes`. `follower_bead` is gone, it is one piece with `tongue_lever` now.

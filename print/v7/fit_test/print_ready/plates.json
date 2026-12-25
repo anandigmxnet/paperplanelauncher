@@ -1,0 +1,8 @@
+{
+ "model": "../../../../paper_plane_launcher_v7.sc",
+ "print_files": "../sliced",
+ "not_printed": {},
+ "plates": {
+  "fit_test_rail_inlay_40mm": {"preset": "proto_smooth_0.20_support", "parts": ["fit_test_rail", "fit_test_inlay"], "room_for_supports": ["fit_test_rail", "fit_test_inlay"]}
+ }
+}
