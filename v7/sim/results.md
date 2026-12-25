@@ -6,6 +6,8 @@
 | `make_collision_sweep.py`, `collision_sweep.json` | The full collision run as steps for SolidCraft. Run them with `batch` and the path of the JSON file, with v7 open. |
 | `simulate_snap_in.py` | Pulls the sled back and searches how far its foot turns the sears. |
 | `snap_in_result.txt` | Its result. |
+| `check_side_hold.py` | Pushes sears and trigger sideways, to see if they can slip off their pin. |
+| `side_hold_result.txt` | Its result. |
 
 Run the snap-in from the project folder:
 
@@ -63,3 +65,9 @@ At 4 and 8 deg with the sled at 0 mm the sear tooth brushes the foot by at most 
 ## Snap-in (2026-12-25)
 
 The foot meets the sears at 28 mm and lifts them to 12 deg at 16 mm. They fall back to 0 when the sled is home. The stop is at 18.5 deg.
+
+## Sideways hold (2026-12-25)
+
+Before: nothing stopped the two sears from sliding off the steel pin. The collision run cannot see that, because it only turns the parts.
+Now a lip on the hand cover stops each sear after 0.5 mm. 2.1 mm stay on the pin. The trigger stops at the rail after 0.4 mm.
+The full collision run was repeated with the lips: all 38 checks give the same result as in the table above.

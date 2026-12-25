@@ -1,5 +1,5 @@
 {
- "model": "../../../../../nerfmagazinloader/disc_loader_testfit.sc",
+ "model": "../../../../../nerfmagazinloader/v3/cad/disc_loader_testfit.sc",
  "model_stl": "../stl",
  "print_files": "../sliced",
  "not_printed": {},

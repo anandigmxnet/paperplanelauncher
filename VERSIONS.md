@@ -341,7 +341,7 @@ Plan: `v6/print/print_ready/plates.json`. Ironing is on. Three files instead of 
 
 - Why not one plate: the rail fills the bed diagonal. The grip does not fit beside it once both have room for their supports. Blue needs its own file, because the print files use one filament.
 - The second file mixes solid and light parts. Make it with `bash tools/slice_mixed_plate.sh v6/print/print_ready/plates.json black_2_grip_sears_links_loader_bits sear_l sear_r link_l link_r`. The plain `slice.sh` would print the sears and links with 10 % infill.
-- The nine loader parts (`print_ready/loader/`) are copies from `nerfmagazinloader/starter_set/print_ready`: lever_pivot_pin, lever_link_pin, follower_bead, flap_bump_0_27, flap_bump_0_45, and since 17:40 on 2026-12-23, added by the loader session, driver_journal, journal_bearing, tongue_lever, centre_post_bushing (these four solid). Which parts are solid is listed under `solid_parts` in the plan.
+- The nine loader parts (`print_ready/loader/`) are copies from `nerfmagazinloader/v3/print/print_ready`: lever_pivot_pin, lever_link_pin, follower_bead, flap_bump_0_27, flap_bump_0_45, and since 17:40 on 2026-12-23, added by the loader session, driver_journal, journal_bearing, tongue_lever, centre_post_bushing (these four solid). Which parts are solid is listed under `solid_parts` in the plan.
 - Added on 2026-12-23, also copies from the loader and printed solid: driver_journal, journal_bearing, tongue_lever, centre_post_bushing. The slice command then also names these four as solid parts. The lever has the follower built in, so `follower_bead` is a spare now.
 - Check result: all three files `ok`. The model check lists the five loader parts as faults, because they are not bodies of the launcher model. They are byte-identical to the loader's files.
 - On the USB stick since 2026-12-23 as `launcher_v6_<name>.gcode.3mf`.
@@ -443,3 +443,12 @@ File: `v7/cad/paper_plane_launcher_v7.sc`. v6 stays untouched in `v6/cad/paper_p
 - `pusher_head` and `tongue_carrier` are 8.1 mm wide, were 8.5 mm. The head is also 0.4 mm shorter. Play in the guide is 0.55 mm per side, was 0.35 mm.
 - The printed guide stays. The new parts replace the two old ones.
 - Made from the loader's STL files by `tools/loosen_loader_pusher.py`. The loader model itself is not changed. The fit is not tried.
+
+### Lips that keep the sears on their pin
+
+- Found on 2026-12-25: the steel pin ends inside the sears, and nothing stopped them from sliding off sideways. If one comes off, the launcher can fire by itself.
+- The hand cover has a lip on each side now (`V7_SearLipL/R`), 14 mm long. It stands 0.5 mm outside the sear and 1 mm below the sled foot. It prints solid.
+- Because of the lips the hand cover prints with its underside on the bed. The web between the wings needs supports there.
+- Checked: full collision run with the same result as before, and the new test `v7/sim/check_side_hold.py`.
+- Only the print file `black_2_grip_release_loader` changed: 2 h 54, 66 g.
+- v4, v5 and v6 have the same release and no lips. Do not shoot with them.

@@ -69,6 +69,7 @@ Screw lengths are measured in the v7 model. They differ from older versions.
 3. The trigger pulls both sears with two links. At 12.5 degrees the sled is free. The stop is at 18.5 degrees.
 4. When you pull the sled back, its feet lift the sears to 12 degrees. They snap in behind the feet.
 5. Small rubber bands pull the trigger back.
+6. The sears sit on the open ends of their steel pin. A lip on each side of the hand cover keeps them there. **Never shoot without the hand cover.**
 
 ## Assembly
 
@@ -77,7 +78,7 @@ This order is read from the model. Nobody has built v7 yet.
 1. Melt the two thread inserts into the front of the rail.
 2. Push the five nuts into their slots in the rail. The sears cover two of them later.
 3. Put the links on the studs of trigger and sears. Hold them at the rail and press in the two steel pins.
-4. Screw on hand cover and grip.
+4. Screw on hand cover and grip. The two lips of the hand cover stand outside the sears. Check that both sears still turn freely.
 5. Push the sled onto the rail from the rear. Screw on the end cap.
 6. Slide the inlay in from the front. Screw on the front plate.
 7. Hook in the trigger bands, then the main bands.
@@ -92,7 +93,7 @@ Printer: Bambu Lab X2D, one colour per file. The files are in `v7/print`.
 |---|---|---|---|---|
 | 1 | `fit_test/sliced/fit_test_rail_inlay_40mm` | black | 1 h 15 | 33 g |
 | 2 | `sliced/black_1_rail` | black | 6 h 03 | 183 g |
-| 3 | `sliced/black_2_grip_release_loader` | black | 2 h 42 | 64 g |
+| 3 | `sliced/black_2_grip_release_loader` | black | 2 h 54 | 66 g |
 | 4 | `sliced/blue_1_inlay_sled_trigger_plates` | blue | 6 h 21 | 203 g |
 | - | `loader_pusher/sliced/loader_pusher_loose` | black | 0 h 23 | 8 g |
 
@@ -123,6 +124,7 @@ Coordinates: X runs along the rail (0 rear, 300 front), Y across, Z up. The top 
 
 - Collisions in 38 positions of trigger and sled: only the wanted hold between sears and sled. See `v7/sim/results.md`.
 - Snap-in of the sears when the sled is pulled back.
+- Sideways hold: sears and trigger cannot slip off their pins (`v7/sim/check_side_hold.py`).
 - All five print files pass the print check.
 
 ## Open points

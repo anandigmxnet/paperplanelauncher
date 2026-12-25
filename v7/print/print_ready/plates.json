@@ -35,7 +35,8 @@
     "grip",
     "sear_l",
     "sear_r",
-    "tongue_lever"
+    "tongue_lever",
+    "hand_cover"
    ]
   },
   "blue_1_inlay_sled_trigger_plates": {
@@ -179,6 +180,34 @@
      301,
      17.5,
      -27.5
+    ]
+   }
+  ],
+  "hand_cover": [
+   {
+    "why": "lip that keeps the sear on its pin, left",
+    "from": [
+     42,
+     20,
+     -41
+    ],
+    "to": [
+     58,
+     28,
+     -34
+    ]
+   },
+   {
+    "why": "lip that keeps the sear on its pin, right",
+    "from": [
+     42,
+     -28,
+     -41
+    ],
+    "to": [
+     58,
+     -20,
+     -34
     ]
    }
   ]
