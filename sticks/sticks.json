@@ -26,10 +26,10 @@
    "serial": "4129-B726",
    "last_seen": "2026-12-26",
    "main_folder": [
-    "launcher_v9_1_black_rail.gcode.3mf",
-    "launcher_v9_2_black_grip_release_loader.gcode.3mf",
-    "launcher_v9_3_blue_inlay_sled_trigger_plates.gcode.3mf",
-    "launcher_v9_4_loader_pusher_loose.gcode.3mf"
+    "launcher_v10_1_black_rail.gcode.3mf",
+    "launcher_v10_2_black_grip_release_loader.gcode.3mf",
+    "launcher_v10_3_blue_inlay_sled_trigger_cap.gcode.3mf",
+    "launcher_v10_4_loader_pusher_loose.gcode.3mf"
    ]
   },
   "B": {
