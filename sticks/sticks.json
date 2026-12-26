@@ -24,13 +24,12 @@
  "sticks": {
   "A": {
    "serial": "4129-B726",
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-26",
    "main_folder": [
-    "launcher_v8_0_fit_test_three_gaps_black.gcode.3mf",
-    "launcher_v8_1_black_rail.gcode.3mf",
-    "launcher_v8_2_black_grip_release_loader.gcode.3mf",
-    "launcher_v8_3_blue_AFTER_FIT_TEST.gcode.3mf",
-    "launcher_v8_4_loader_pusher_loose.gcode.3mf"
+    "launcher_v9_1_black_rail.gcode.3mf",
+    "launcher_v9_2_black_grip_release_loader.gcode.3mf",
+    "launcher_v9_3_blue_inlay_sled_trigger_plates.gcode.3mf",
+    "launcher_v9_4_loader_pusher_loose.gcode.3mf"
    ]
   },
   "B": {
