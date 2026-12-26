@@ -1,0 +1,14 @@
+band/side  friction | sear lifts | holds, sled at   | shoots  finger  rod   | sled speed | back to rest
+   20 N     0.15    |  11.9 deg  | True    0.25 mm | True    11.4 N  32.0 N |   12.6 m/s | True
+   20 N     0.30    |  11.9 deg  | True    0.25 mm | True    15.7 N  38.5 N |   12.6 m/s | True
+   20 N     0.45    |  11.9 deg  | True    0.25 mm | True    20.0 N  43.8 N |   12.6 m/s | True
+   20 N     0.60    |  11.9 deg  | True    0.25 mm | True    24.3 N  48.3 N |   12.6 m/s | True
+   50 N     0.15    |  11.8 deg  | True    0.26 mm | True    21.6 N  41.4 N |   19.9 m/s | True
+   50 N     0.30    |  11.8 deg  | True    0.26 mm | True    32.3 N  52.4 N |   19.9 m/s | True
+   50 N     0.45    |  11.8 deg  | True    0.26 mm | True    43.3 N  61.1 N |   19.9 m/s | True
+   50 N     0.60    |  11.8 deg  | True    0.26 mm | True    54.2 N  68.5 N |   19.9 m/s | True
+  100 N     0.15    |  11.5 deg  | True    0.25 mm | True    38.8 N  54.7 N |   28.1 m/s | True
+  100 N     0.30    |  11.5 deg  | True    0.25 mm | True    60.4 N  73.2 N |   28.1 m/s | True
+  100 N     0.45    |  11.5 deg  | True    0.25 mm | True    82.2 N 100.9 N |   28.1 m/s | True
+  100 N     0.60    |  11.5 deg  | True    0.25 mm | True   104.5 N 129.2 N |   28.1 m/s | True
+everything works in all cases
