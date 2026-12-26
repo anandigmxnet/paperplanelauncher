@@ -1,8 +1,8 @@
 # Handover: paper plane launcher
 
-State: 2026-12-25. Current version: **v9**. It is designed, simulated and sliced.
+State: 2026-12-25. Current version: **v10**. It is designed, simulated and sliced.
 From v7 only the fit test is printed. It was too loose, so v8 makes the inlay the outer frame.
-This document describes v7. What v8 and v9 change is in `VERSIONS.md`. The CAD file and all print files come from `v9`.
+This document describes v7. What v8, v9 and v10 change is in `VERSIONS.md`. The CAD file and all print files come from `v10`.
 
 ## What it is
 
@@ -14,7 +14,7 @@ This document describes v7. What v8 and v9 change is in `VERSIONS.md`. The CAD f
 
 | Folder | Content |
 |---|---|
-| `v1` to `v9` | One folder per version. Old versions are never changed. |
+| `v1` to `v10` | One folder per version. Old versions are never changed. |
 | `sticks` | The two USB sticks A and B: what is on them (`STICKS.md`) and the script that updates them. |
 | `vN/cad` | The complete CAD file of the version. `.sc` is for SolidCraft, `.step` (v7) for any other CAD program. |
 | `vN/pictures` | Pictures of the version |

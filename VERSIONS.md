@@ -2,7 +2,7 @@
 
 Each version is its own design file. An old file is never changed again.
 A new version starts as a copy of the latest file, with the next number.
-Each version has its own folder: `v1` to `v9`, with `cad`, `pictures`, `sim` and `print`.
+Each version has its own folder: `v1` to `v10`, with `cad`, `pictures`, `sim` and `print`.
 Start with `HANDOVER.md` for the current state.
 
 | Version | Design file | Print files | What changed |
@@ -15,7 +15,8 @@ Start with `HANDOVER.md` for the current state.
 | v6 | `v6/cad/paper_plane_launcher_v6.sc` | `v6/print` | Fixed V, 50 mm deep, no inlay. Rounded sled with stronger pull flaps. |
 | v7 | `v7/cad/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. |
 | v8 | `v8/cad/paper_plane_launcher_v8.sc` | `v8/print` | The inlay is the outer frame, narrower channel. |
-| v9 | `v9/cad/paper_plane_launcher_v9.sc` | `v9/print` | Walls 10 mm lower, channel 40 mm deep and 2 mm narrower. **Current version.** |
+| v9 | `v9/cad/paper_plane_launcher_v9.sc` | `v9/print` | Walls 10 mm lower, channel 40 mm deep and 2 mm narrower. |
+| v10 | `v10/cad/paper_plane_launcher_v10.sc` | `v10/print` | Front cap that encloses the inlay, stronger trigger rubber pins, clean inlay groove. **Current version.** |
 
 ## v3
 
@@ -498,3 +499,17 @@ File: `v9/cad/paper_plane_launcher_v9.sc`. v8 stays untouched. The blue v8 parts
 - Rail, grip, hand cover, release, trigger and end cap are the same as in v8. A printed v8 rail fits.
 
 Print files (`v9/print/sliced`): blue plate 5 h 36, 175 g. The two black files are the v8 files, unchanged.
+
+## v10 — enclosing front cap, stronger trigger pins, clean groove
+
+File: `v10/cad/paper_plane_launcher_v10.sc`. v9 stays untouched.
+
+- Front cap (`front_plate`): it reaches 8 mm back over both sides of the inlay and 4 mm over its top edge. Its opening follows the channel, 0.5 mm wider on each side.
+- The inlay has a matching step at the front, so the cap is flush. A v9 inlay does not fit the v10 cap.
+- The cap still slides on from the front and is held by the same two screws. It keeps the inlay from moving up, sideways or forward.
+- Rubber pins on the rail: 6 mm wide instead of 3, with a 6.5 mm high block at the root. The tip cannot get higher, the foot of the sled passes 0.4 mm above it.
+- Rubber pins on the trigger: 5 mm thick instead of 3, a 7 mm head and a stronger arm.
+- Inlay groove in the rail: the ceiling has a 45 deg slope. It prints clean without support. Before, 1 mm hung in the air.
+- Rail, inlay, trigger and front cap are new. Sled, grip, hand cover, release and end cap are the same as in v9.
+
+Print files (`v10/print/sliced`): rail 4 h 30, 139 g. Blue plate 5 h 44, 180 g. The grip file is unchanged since v7.

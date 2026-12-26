@@ -1,0 +1,16 @@
+sear_l   at    0 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_l   at    4 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_l   at    8 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_l   at 12.5 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_l   at 18.5 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_r   at    0 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_r   at    4 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_r   at    8 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_r   at 12.5 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+sear_r   at 18.5 deg: stops after 0.5 mm, 2.1 mm stay on the pin
+trigger  at    0 deg: stops after 0.4 mm, 2.2 mm stay on the pin
+trigger  at    4 deg: stops after 0.4 mm, 2.2 mm stay on the pin
+trigger  at    8 deg: stops after 0.4 mm, 2.2 mm stay on the pin
+trigger  at 12.5 deg: stops after 0.4 mm, 2.2 mm stay on the pin
+trigger  at 18.5 deg: stops after 0.4 mm, 2.2 mm stay on the pin
+all parts are held
