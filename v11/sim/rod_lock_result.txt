@@ -1,0 +1,13 @@
+sear_l: goes on upright True, swings into place True
+  part turned    0 deg: locked, 0.45 mm play
+  part turned    4 deg: locked, 0.45 mm play
+  part turned    8 deg: locked, 0.45 mm play
+  part turned 12.5 deg: locked, 0.45 mm play
+  part turned 18.5 deg: locked, 0.45 mm play
+trigger: goes on upright True, swings into place True
+  part turned    0 deg: locked, 0.45 mm play
+  part turned    4 deg: locked, 0.45 mm play
+  part turned    8 deg: locked, 0.45 mm play
+  part turned 12.5 deg: locked, 0.45 mm play
+  part turned 18.5 deg: locked, 0.45 mm play
+the rod is locked

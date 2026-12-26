@@ -2,7 +2,7 @@
 
 Each version is its own design file. An old file is never changed again.
 A new version starts as a copy of the latest file, with the next number.
-Each version has its own folder: `v1` to `v10`, with `cad`, `pictures`, `sim` and `print`.
+Each version has its own folder: `v1` to `v11`, with `cad`, `pictures`, `sim` and `print`.
 Start with `HANDOVER.md` for the current state.
 
 | Version | Design file | Print files | What changed |
@@ -16,7 +16,8 @@ Start with `HANDOVER.md` for the current state.
 | v7 | `v7/cad/paper_plane_launcher_v7.sc` | `v7/print` | U channel as a slide-in inlay, front plate, light sled with stronger flaps and catch. |
 | v8 | `v8/cad/paper_plane_launcher_v8.sc` | `v8/print` | The inlay is the outer frame, narrower channel. |
 | v9 | `v9/cad/paper_plane_launcher_v9.sc` | `v9/print` | Walls 10 mm lower, channel 40 mm deep and 2 mm narrower. |
-| v10 | `v10/cad/paper_plane_launcher_v10.sc` | `v10/print` | Front cap that encloses the inlay, stronger trigger rubber pins, clean inlay groove. **Current version.** |
+| v10 | `v10/cad/paper_plane_launcher_v10.sc` | `v10/print` | Front cap that encloses the inlay, stronger trigger rubber pins, clean inlay groove. |
+| v11 | `v11/cad/paper_plane_launcher_v11.sc` | `v11/print` | The connection rods lock onto trigger and sears. **Current version.** |
 
 ## v3
 
@@ -513,3 +514,18 @@ File: `v10/cad/paper_plane_launcher_v10.sc`. v9 stays untouched.
 - Rail, inlay, trigger and front cap are new. Sled, grip, hand cover, release and end cap are the same as in v9.
 
 Print files (`v10/print/sliced`): rail 4 h 30, 139 g. Blue plate 5 h 44, 180 g. The grip file is unchanged since v7.
+
+## v11 — the connection rods lock on
+
+File: `v11/cad/paper_plane_launcher_v11.sc`. v10 stays untouched.
+
+Why: the rods were only slipped onto their studs. The rail trapped them once everything was mounted, but they fell off during assembly.
+
+- Every stud has two wings, every rod end has a keyhole. The rod goes on upright and is locked as soon as it swings down.
+- Nothing bends, so there is no thin snap hook that can break.
+- The studs are 4 mm thick instead of 5, to make room for the wings. The rod ends are 0.4 mm larger in radius.
+- New parts: both sears, both rods, trigger. They only fit each other, not the ones of v10 and older. All other parts are the v10 parts.
+- Assembly in pictures: `v11/pictures/rod_twist_lock_steps.png`.
+- New test: `v11/sim/check_rod_lock.py`. The rod goes on, swings freely and stays locked from 0 to 18.5 deg. The v10 parts fail this test.
+
+Print files (`v11/print/sliced`): `black_3_sears_and_rods` has only the four new black parts, 30 min, 8 g. Use it if grip, hand cover and loader parts are printed already. `black_2_grip_release_loader` has everything, 2 h 56. The rail file is the one of v10.

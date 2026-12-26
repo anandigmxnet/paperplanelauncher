@@ -1,8 +1,8 @@
 # Handover: paper plane launcher
 
-State: 2026-12-25. Current version: **v10**. It is designed, simulated and sliced.
+State: 2026-12-25. Current version: **v11**. It is designed, simulated and sliced.
 From v7 only the fit test is printed. It was too loose, so v8 makes the inlay the outer frame.
-This document describes v7. What v8, v9 and v10 change is in `VERSIONS.md`. The CAD file and all print files come from `v10`.
+This document describes v7. What v8 to v11 change is in `VERSIONS.md`. The CAD file and all print files come from `v11`.
 
 ## What it is
 
@@ -14,7 +14,7 @@ This document describes v7. What v8, v9 and v10 change is in `VERSIONS.md`. The 
 
 | Folder | Content |
 |---|---|
-| `v1` to `v10` | One folder per version. Old versions are never changed. |
+| `v1` to `v11` | One folder per version. Old versions are never changed. |
 | `sticks` | The two USB sticks A and B: what is on them (`STICKS.md`) and the script that updates them. |
 | `vN/cad` | The complete CAD file of the version. `.sc` is for SolidCraft, `.step` (v7) for any other CAD program. |
 | `vN/pictures` | Pictures of the version |
@@ -80,7 +80,7 @@ This order is read from the model. Nobody has built v7 yet.
 
 1. Melt the two thread inserts into the front of the rail.
 2. Push the five nuts into their slots in the rail. The sears cover two of them later.
-3. Put the links on the studs of trigger and sears. Hold them at the rail and press in the two steel pins.
+3. Lock the links onto the studs of trigger and sears: push them on upright, then swing them down (`v11/pictures/rod_twist_lock_steps.png`). Hold them at the rail and press in the two steel pins.
 4. Screw on hand cover and grip. The two lips of the hand cover stand outside the sears. Check that both sears still turn freely.
 5. Push the sled onto the rail from the rear. Screw on the end cap.
 6. Slide the inlay in from the front. Screw on the front plate.
